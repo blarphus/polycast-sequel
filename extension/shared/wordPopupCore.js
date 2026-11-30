@@ -232,9 +232,21 @@
     const placement = availableAbove >= availableBelow ? 'above' : 'below';
     popup.dataset.placement = placement;
     pointer.dataset.placement = placement;
+    // Follow the clicked word while it is on the page. Caption players redraw
+    // their lines (YouTube does whenever its controls show or hide), which
+    // detaches the clicked element; a detached element measures as all zeros,
+    // which would put the popup above the top of the window. Once the element
+    // is gone, keep the popup where the word last was.
+    let lastAnchorRect = anchorRect;
+    function currentAnchorRect() {
+      if (!anchorElement?.isConnected) return lastAnchorRect;
+      lastAnchorRect = anchorElement.getBoundingClientRect();
+      return lastAnchorRect;
+    }
+
     position();
     function position() {
-      const liveAnchorRect = anchorElement?.getBoundingClientRect?.() || anchorRect;
+      const liveAnchorRect = currentAnchorRect();
       const width = popup.offsetWidth || POPUP_WIDTH;
       const liveAnchorCenter = liveAnchorRect.left + liveAnchorRect.width / 2;
       let left = liveAnchorCenter - width / 2;

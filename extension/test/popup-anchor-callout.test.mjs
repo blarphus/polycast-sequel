@@ -81,3 +81,35 @@ test('part of speech is in the header and explain controls follow the definition
 
   popup.destroy();
 });
+
+test('popup stays where the word was after the caption player redraws it', () => {
+  const { dom, word } = makeDom();
+  const popup = dom.window.PolycastWordPopup.createWordPopup({
+    word: 'centenar',
+    sentence: 'Un centenar de pensamientos.',
+    anchorRect: word.getBoundingClientRect(),
+    handlers: { lookup: () => new Promise(() => {}) },
+  });
+  const pointer = dom.window.document.querySelector('.pc-popup-pointer');
+  const placed = { bottom: popup.el.style.bottom, left: popup.el.style.left, pointerTop: pointer.style.top };
+  assert.equal(placed.bottom, '112px');
+
+  // The word moves while it is still on the page (controls appear): follow it.
+  word.getBoundingClientRect = () => ({
+    left: 400, right: 470, top: 640, bottom: 665, width: 70, height: 25,
+  });
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.equal(popup.el.style.bottom, '172px');
+
+  // The player redraws its captions (controls hide): the clicked element is
+  // detached and would measure as zeros. The popup stays where the word last was.
+  word.getBoundingClientRect = () => ({ left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 });
+  word.remove();
+  dom.window.dispatchEvent(new dom.window.Event('resize'));
+  assert.equal(popup.el.style.bottom, '172px');
+  assert.equal(popup.el.style.left, placed.left);
+  assert.equal(pointer.style.top, '621px');
+  assert.ok(dom.window.document.querySelector('.pc-popup'));
+
+  popup.destroy();
+});
