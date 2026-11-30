@@ -352,6 +352,27 @@ Target word: ${word}`;
  * @param {string} opts.contextLine - extra context after the header (e.g. definition for Path C)
  * @param {string} opts.senseListBlock - sense list block for Path A (empty for others)
  */
+// Fields an enrichment reply may legitimately leave blank. FIELD_LEMMA tells
+// Gemini to leave LEMMA empty for particles, prepositions, conjunctions and
+// other uninflected words; enrichWord() then uses the clicked word itself.
+const OPTIONAL_ENRICH_FIELDS = new Set(['LEMMA']);
+
+/**
+ * Whether a " // "-separated enrichment reply has every field the prompt asked
+ * for, with each required field filled in. Optional fields may be blank, but
+ * their position must still be present.
+ *
+ * @param {string} text - Raw Gemini reply
+ * @param {string} fieldNames - The prompt's field list, e.g. "TRANSLATION // IMAGE_TERM // LEMMA"
+ * @returns {boolean}
+ */
+export function hasRequiredEnrichFields(text, fieldNames) {
+  const fields = fieldNames.split('//').map((field) => field.trim());
+  const parts = String(text || '').split('//').map((part) => part.trim());
+  if (parts.length < fields.length) return false;
+  return fields.every((field, index) => OPTIONAL_ENRICH_FIELDS.has(field) || parts[index] !== '');
+}
+
 function buildEnrichPrompt({ word, sentence, nativeLang, targetLang, fieldNames, extraFieldDescs, contextLine, senseListBlock }) {
   return `You are a language-learning assistant. A user clicked the word "${word}" in: "${sentence}".
 ${targetLang ? `The sentence is in ${targetLang}.` : ''}
@@ -382,7 +403,7 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
   const fallback_notices = [];
   async function callRoutineEnrichment(prompt, {
     task,
-    expectedParts,
+    fieldNames,
     maxOutputTokens = 256,
     validateParts = () => true,
   }) {
@@ -391,7 +412,7 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
       strongGenerationConfig: { maxOutputTokens: Math.max(maxOutputTokens, 512) },
       validate: (text) => {
         const parts = String(text || '').split('//').map((part) => part.trim());
-        return parts.filter(Boolean).length >= expectedParts && validateParts(parts);
+        return hasRequiredEnrichFields(text, fieldNames) && validateParts(parts);
       },
       onFallback: (diagnostic) => fallback_notices.push(diagnostic),
       task,
@@ -465,9 +486,10 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
     part_of_speech = partOfSpeechHint;
     if (!definitionSource) definitionSource = matchedGloss ? 'wiktionary' : 'user';
 
+    const fieldNames = 'TRANSLATION // IMAGE_TERM // LEMMA';
     const prompt = buildEnrichPrompt({
       word, sentence, nativeLang, targetLang,
-      fieldNames: 'TRANSLATION // IMAGE_TERM // LEMMA',
+      fieldNames,
       extraFieldDescs: '',
       contextLine: `The word means: "${definition}" (${part_of_speech || 'unknown POS'}).`,
       senseListBlock: '',
@@ -475,7 +497,7 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
 
     const raw = await callRoutineEnrichment(prompt, {
       task: 'word translation and image term',
-      expectedParts: 3,
+      fieldNames,
     });
     const _t2 = Date.now();
     logger.info('[enrich-timing] %s — Gemini (definition hint): %dms', word, _t2 - _t1);
@@ -500,9 +522,10 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
     const cached = await getCached(definition, part_of_speech);
     if (cached) return cached;
 
+    const fieldNames = 'TRANSLATION // IMAGE_TERM // LEMMA';
     const prompt = buildEnrichPrompt({
       word, sentence, nativeLang, targetLang,
-      fieldNames: 'TRANSLATION // IMAGE_TERM // LEMMA',
+      fieldNames,
       extraFieldDescs: '',
       contextLine: `The word means: "${definition}" (${part_of_speech || 'unknown POS'}).`,
       senseListBlock: '',
@@ -510,7 +533,7 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
 
     const raw = await callRoutineEnrichment(prompt, {
       task: 'word translation and image term',
-      expectedParts: 3,
+      fieldNames,
     });
     const _t2 = Date.now();
     logger.info('[enrich-timing] %s — Gemini (Path C): %dms', word, _t2 - _t1);
@@ -595,9 +618,10 @@ ${learnerDefinitionRules(nativeLang, { field: 'FALLBACK_DEFINITION', translation
       lemma = parts[4]?.trim() || null;
     } else {
       // Path B: No Wiktionary senses — full Gemini generation
+      const fieldNames = 'TRANSLATION // DEFINITION // PART_OF_SPEECH // IMAGE_TERM // LEMMA';
       const prompt = buildEnrichPrompt({
         word, sentence, nativeLang, targetLang,
-        fieldNames: 'TRANSLATION // DEFINITION // PART_OF_SPEECH // IMAGE_TERM // LEMMA',
+        fieldNames,
         extraFieldDescs: `- DEFINITION: Define the reusable meaning of this exact sense in ${nativeLang}.
 ${learnerTranslationRules(nativeLang, { field: 'TRANSLATION' })}
 ${learnerDefinitionRules(nativeLang, { field: 'DEFINITION', translationField: 'TRANSLATION' })}
@@ -609,7 +633,7 @@ ${learnerDefinitionRules(nativeLang, { field: 'DEFINITION', translationField: 'T
 
       const raw = await callRoutineEnrichment(prompt, {
         task: 'learner dictionary entry',
-        expectedParts: 5,
+        fieldNames,
         maxOutputTokens: 384,
         validateParts: (parts) => {
           const definitionWords = String(parts[1] || '').split(/\s+/).filter(Boolean).length;
