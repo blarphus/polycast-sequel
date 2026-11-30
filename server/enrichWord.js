@@ -210,7 +210,8 @@ async function describeFlashcardImage({ word, definition, image }) {
         },
         { inlineData: { mimeType: image.contentType, data: image.buffer.toString('base64') } },
       ],
-      { maxOutputTokens: 80, temperature: 0.2, thinkingConfig: { thinkingLevel: 'LOW' } },
+      // The budget covers LOW thinking plus the one-sentence description.
+      { maxOutputTokens: 512, temperature: 0.2, thinkingConfig: { thinkingLevel: 'LOW' } },
     );
     const description = raw.trim().replace(/^["']|["']$/g, '');
     if (!description) {

@@ -49,8 +49,10 @@ export async function pickBestImage({ word, definition, sentence, candidates }) 
   let text;
   try {
     // Keep image selection at low thinking for predictable latency and cost.
+    // Thinking tokens count toward maxOutputTokens, so the budget must cover
+    // them plus the short JSON reply; 120 cut replies off after '{"index'.
     text = await callGeminiVision(parts, {
-      maxOutputTokens: 120,
+      maxOutputTokens: 1024,
       temperature: 0,
       thinkingConfig: { thinkingLevel: 'LOW' },
       responseMimeType: 'application/json',

@@ -270,3 +270,46 @@ test('streamGemini pins Gemini 3.6 Flash and injects low thinking', async () => 
     else process.env.GEMINI_API_KEY = previousKey;
   }
 });
+
+test('callGeminiVision reports a reply cut off by maxOutputTokens instead of returning partial text', async () => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousFetch = globalThis.fetch;
+  process.env.GEMINI_API_KEY = 'test-key';
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: '{"index' }] } }],
+  }), { status: 200 });
+
+  try {
+    await assert.rejects(
+      () => callGeminiVision([{ text: 'pick one' }], { maxOutputTokens: 120 }),
+      /cut off at maxOutputTokens=120/,
+    );
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  }
+});
+
+test('callGeminiVision joins answer parts and skips thought parts', async () => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousFetch = globalThis.fetch;
+  process.env.GEMINI_API_KEY = 'test-key';
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    candidates: [{
+      finishReason: 'STOP',
+      content: { parts: [{ text: 'weighing the candidates', thought: true }, { text: '{"index":1,' }, { text: '"scene_description":"A dog"}' }] },
+    }],
+  }), { status: 200 });
+
+  try {
+    assert.equal(
+      await callGeminiVision([{ text: 'pick one' }], { maxOutputTokens: 1024 }),
+      '{"index":1,"scene_description":"A dog"}',
+    );
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousKey;
+  }
+});

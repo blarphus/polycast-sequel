@@ -225,7 +225,24 @@ export async function callGeminiVision(parts, generationConfig = {}, model = GEM
   );
 
   const data = await response.json();
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const candidate = data.candidates?.[0];
+  // Thinking tokens count toward maxOutputTokens on Gemini 3 models, so a tight
+  // budget can stop the reply part-way. Partial text would surface later as
+  // a misleading parse error, so report the cut-off here.
+  if (candidate?.finishReason === 'MAX_TOKENS') {
+    logger.error(
+      'Gemini vision reply was cut off at maxOutputTokens=%s: %s',
+      resolvedGenerationConfig.maxOutputTokens ?? 'default',
+      JSON.stringify(data).slice(0, 500),
+    );
+    throw new Error(
+      `Gemini vision reply was cut off at maxOutputTokens=${resolvedGenerationConfig.maxOutputTokens ?? 'default'}`,
+    );
+  }
+  const text = (candidate?.content?.parts || [])
+    .filter((part) => !part.thought && typeof part.text === 'string')
+    .map((part) => part.text)
+    .join('');
   if (!text) {
     logger.error('Gemini vision API returned no text content: %s', JSON.stringify(data).slice(0, 500));
     throw new Error('Gemini vision returned no text content');
