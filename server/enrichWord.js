@@ -373,6 +373,31 @@ export function hasRequiredEnrichFields(text, fieldNames) {
   return fields.every((field, index) => OPTIONAL_ENRICH_FIELDS.has(field) || parts[index] !== '');
 }
 
+/**
+ * The lemma a saved word is stored under. Gemini's lemma wins when it gave
+ * one. Otherwise the Wiktionary lemma applies only when the chosen sense was
+ * pulled in from that lemma's entry: "sobre" (preposition, "about") also has a
+ * "form of sobrar" sense, but the preposition is not a form of the verb, so it
+ * stays under the clicked word (the caller falls back to the word itself).
+ *
+ * @param {object} opts
+ * @param {string|null} opts.geminiLemma - LEMMA field from Gemini (may be blank)
+ * @param {string|null} opts.partOfSpeech
+ * @param {string|null} opts.targetLang
+ * @param {string|null} opts.definition - Gloss of the chosen sense
+ * @param {string|null} opts.resolvedLemma - Lemma named by the word's form-of senses
+ * @param {Set<string>} opts.lemmaDerivedGlosses - Glosses that came from that lemma's entry
+ * @returns {string|null}
+ */
+export function resolveSavedLemma({
+  geminiLemma, partOfSpeech, targetLang, definition, resolvedLemma, lemmaDerivedGlosses,
+}) {
+  const fromGemini = normalizeLemma(geminiLemma, partOfSpeech, targetLang);
+  if (fromGemini) return fromGemini;
+  if (resolvedLemma && definition && lemmaDerivedGlosses.has(definition)) return resolvedLemma;
+  return null;
+}
+
 function buildEnrichPrompt({ word, sentence, nativeLang, targetLang, fieldNames, extraFieldDescs, contextLine, senseListBlock }) {
   return `You are a language-learning assistant. A user clicked the word "${word}" in: "${sentence}".
 ${targetLang ? `The sentence is in ${targetLang}.` : ''}
@@ -454,6 +479,9 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
 
   // Expand form-of senses by looking up the lemma
   let wiktResolvedLemma = null;
+  // Glosses pulled in from wiktResolvedLemma's own entry; only a sense from
+  // this set means the clicked word is an inflected form of that lemma.
+  const lemmaDerivedGlosses = new Set();
   const { real, formOf, primaryLemma } = classifySenses(wiktSenses);
   if (primaryLemma && formOf.length > 0) {
     const lemmaRows = await queryWiktionary(primaryLemma, targetLang);
@@ -464,6 +492,7 @@ export async function enrichWord(word, sentence, nativeLang, targetLang, senseIn
       const posSet = new Set(formOf.map(s => s.pos));
       const filtered = lemmaSenses.filter(s => posSet.has(s.pos));
       const replacement = filtered.length > 0 ? filtered : lemmaSenses;
+      for (const sense of replacement) lemmaDerivedGlosses.add(sense.gloss);
 
       if (real.length === 0) {
         // All form-of: replace rows entirely (for forms lookup too)
@@ -693,7 +722,14 @@ ${learnerDefinitionRules(nativeLang, { field: 'DEFINITION', translationField: 'T
   const forms = kaikkiForms
     ? normalizeForms(kaikkiForms.filter(f => !/^[a-z]{2}-/.test(f) && !f.includes('table-tags') && !f.includes(' + ')).join(', '))
     : null;
-  lemma = normalizeLemma(lemma, part_of_speech, targetLang) || wiktResolvedLemma;
+  lemma = resolveSavedLemma({
+    geminiLemma: lemma,
+    partOfSpeech: part_of_speech,
+    targetLang,
+    definition,
+    resolvedLemma: wiktResolvedLemma,
+    lemmaDerivedGlosses,
+  });
 
   // Read the immutable catalog built offline. Runtime requests never rescan corpora or rerank.
   let catalogLookup = await lookupFrequencyCatalog({
