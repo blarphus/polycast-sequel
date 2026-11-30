@@ -1,9 +1,9 @@
 {
   "generatedAt": "deterministic-from-worktree",
   "totals": {
-    "files": 591,
-    "lines": 91553,
-    "declarations": 2466,
+    "files": 595,
+    "lines": 91891,
+    "declarations": 2478,
     "extractCandidates": 0,
     "reviewedOversizedFiles": 39,
     "zeroCallerCandidates": 5
@@ -124,7 +124,7 @@
         },
         {
           "name": "check",
-          "callers": 37,
+          "callers": 38,
           "testReferences": [
             "client/src/test/practiceLocalization.test.ts",
             "server/test/dictionaryQueries.test.js"
@@ -230,6 +230,7 @@
       ],
       "testCoverage": [
         "client/src/test/epub.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/activation.test.mjs",
         "extension/test/background.test.mjs",
         "extension/test/localization.test.mjs",
@@ -293,6 +294,7 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/homeReviewFirst.test.ts",
         "client/src/test/localCbzStorage.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
         "server/lib/gemini.test.js",
@@ -430,6 +432,7 @@
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
         "client/src/test/onlineDictionaryOnly.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/runtimeDiagnostics.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/srs.test.ts",
@@ -1209,6 +1212,7 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/homeReviewFirst.test.ts",
         "client/src/test/localCbzStorage.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
         "server/lib/gemini.test.js",
@@ -1345,6 +1349,7 @@
         "network"
       ],
       "testCoverage": [
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/popup-position-stability.test.mjs"
       ],
       "disposition": "intentionally standalone",
@@ -1359,13 +1364,17 @@
         {
           "name": "getNewsArticle",
           "callers": 2,
-          "testReferences": [],
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx"
+          ],
           "disposition": "retain"
         },
         {
           "name": "streamNewsArticleRewrite",
           "callers": 2,
-          "testReferences": [],
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx"
+          ],
           "disposition": "retain"
         }
       ]
@@ -1661,7 +1670,7 @@
     },
     {
       "file": "client/src/components/AddVideoModal.tsx",
-      "lines": 96,
+      "lines": 97,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -1679,6 +1688,59 @@
         {
           "name": "handleSubmit",
           "callers": 17,
+          "testReferences": [],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
+      "file": "client/src/components/ArticleLevelMenu.tsx",
+      "lines": 163,
+      "responsibility": "web component UI",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "ArticleLevelMenu",
+          "callers": 4,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "openMenu",
+          "callers": 2,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "choose",
+          "callers": 10,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "handleTriggerKeyDown",
+          "callers": 1,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "handleListKeyDown",
+          "callers": 1,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "ORIGINAL_LEVEL",
+          "callers": 10,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "ARTICLE_LEVELS",
+          "callers": 9,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -1740,6 +1802,23 @@
       ]
     },
     {
+      "file": "client/src/components/BackButton.tsx",
+      "lines": 24,
+      "responsibility": "web component UI",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "BackButton",
+          "callers": 25,
+          "testReferences": [],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
       "file": "client/src/components/BottomToolbar.tsx",
       "lines": 320,
       "responsibility": "web component UI",
@@ -1785,7 +1864,7 @@
     },
     {
       "file": "client/src/components/Carousel.tsx",
-      "lines": 109,
+      "lines": 110,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -1803,6 +1882,23 @@
         {
           "name": "scrollCarousel",
           "callers": 2,
+          "testReferences": [],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
+      "file": "client/src/components/CloseButton.tsx",
+      "lines": 28,
+      "responsibility": "web component UI",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "CloseButton",
+          "callers": 13,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -2032,7 +2128,7 @@
     },
     {
       "file": "client/src/components/ImagePicker.tsx",
-      "lines": 259,
+      "lines": 260,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -2274,7 +2370,7 @@
     },
     {
       "file": "client/src/components/WordLookupModal.tsx",
-      "lines": 191,
+      "lines": 192,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2425,7 +2521,7 @@
     },
     {
       "file": "client/src/components/classroom/ClassBooksModal.tsx",
-      "lines": 230,
+      "lines": 231,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -2479,7 +2575,7 @@
     },
     {
       "file": "client/src/components/classroom/ClassroomPicker.tsx",
-      "lines": 35,
+      "lines": 36,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2496,7 +2592,7 @@
     },
     {
       "file": "client/src/components/classroom/ClassroomSetupBanner.tsx",
-      "lines": 106,
+      "lines": 107,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -2515,7 +2611,7 @@
     },
     {
       "file": "client/src/components/classwork/ClassSessionTab.tsx",
-      "lines": 179,
+      "lines": 180,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2532,7 +2628,7 @@
     },
     {
       "file": "client/src/components/classwork/CreatePostModal.tsx",
-      "lines": 164,
+      "lines": 165,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2572,7 +2668,7 @@
     },
     {
       "file": "client/src/components/classwork/LessonTab.tsx",
-      "lines": 121,
+      "lines": 122,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2595,7 +2691,7 @@
     },
     {
       "file": "client/src/components/classwork/MaterialTab.tsx",
-      "lines": 71,
+      "lines": 72,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2679,7 +2775,7 @@
     },
     {
       "file": "client/src/components/classwork/TemplatePicker.tsx",
-      "lines": 172,
+      "lines": 174,
       "responsibility": "web component UI",
       "sideEffects": [
         "UI"
@@ -2723,7 +2819,7 @@
     },
     {
       "file": "client/src/components/classwork/WordListTab.tsx",
-      "lines": 331,
+      "lines": 332,
       "responsibility": "web component UI",
       "sideEffects": [],
       "testCoverage": [],
@@ -2942,13 +3038,13 @@
         },
         {
           "name": "CloseIcon",
-          "callers": 36,
+          "callers": 38,
           "testReferences": [],
           "disposition": "retain"
         },
         {
           "name": "CheckIcon",
-          "callers": 13,
+          "callers": 15,
           "testReferences": [],
           "disposition": "retain"
         },
@@ -2972,13 +3068,13 @@
         },
         {
           "name": "ChevronLeftIcon",
-          "callers": 32,
+          "callers": 24,
           "testReferences": [],
           "disposition": "retain"
         },
         {
           "name": "ChevronDownIcon",
-          "callers": 8,
+          "callers": 10,
           "testReferences": [],
           "disposition": "retain"
         },
@@ -3387,7 +3483,7 @@
         },
         {
           "name": "CEFR_LEVELS",
-          "callers": 5,
+          "callers": 3,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -3542,6 +3638,7 @@
       "testCoverage": [
         "client/src/test/bottomToolbar.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/sessionExpiration.test.tsx"
       ],
       "disposition": "intentionally standalone",
@@ -3561,6 +3658,7 @@
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/sessionExpiration.test.tsx"
           ],
           "disposition": "retain"
@@ -3654,7 +3752,7 @@
       "symbols": [
         {
           "name": "useClickOutside",
-          "callers": 18,
+          "callers": 21,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -3887,7 +3985,9 @@
       "sideEffects": [
         "events"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "client/src/test/readArticleLevel.test.tsx"
+      ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": [
@@ -3906,7 +4006,9 @@
         {
           "name": "useSavedWords",
           "callers": 38,
-          "testReferences": [],
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx"
+          ],
           "disposition": "retain"
         }
       ]
@@ -4305,6 +4407,7 @@
         "client/src/test/flashcardBackgroundPreload.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/runtimeDiagnostics.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
         "extension/test/page-highlights.test.mjs",
@@ -4329,7 +4432,7 @@
     },
     {
       "file": "client/src/pages/CatalogProgress.tsx",
-      "lines": 285,
+      "lines": 283,
       "responsibility": "web route UI",
       "sideEffects": [],
       "testCoverage": [
@@ -4412,7 +4515,7 @@
     },
     {
       "file": "client/src/pages/Channel.tsx",
-      "lines": 91,
+      "lines": 88,
       "responsibility": "web route UI",
       "sideEffects": [
         "network"
@@ -4491,7 +4594,7 @@
     },
     {
       "file": "client/src/pages/Classwork.tsx",
-      "lines": 604,
+      "lines": 603,
       "responsibility": "web route UI",
       "sideEffects": [
         "UI"
@@ -4665,7 +4768,7 @@
       "symbols": [
         {
           "name": "Home",
-          "callers": 14,
+          "callers": 15,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/homeReviewFirst.test.ts"
@@ -4773,7 +4876,7 @@
     },
     {
       "file": "client/src/pages/Lesson.tsx",
-      "lines": 90,
+      "lines": 87,
       "responsibility": "web route UI",
       "sideEffects": [
         "network"
@@ -4792,7 +4895,7 @@
     },
     {
       "file": "client/src/pages/Lessons.tsx",
-      "lines": 80,
+      "lines": 77,
       "responsibility": "web route UI",
       "sideEffects": [
         "network"
@@ -4898,7 +5001,7 @@
     },
     {
       "file": "client/src/pages/LocalWatch.tsx",
-      "lines": 324,
+      "lines": 318,
       "responsibility": "web route UI",
       "sideEffects": [
         "UI"
@@ -5010,20 +5113,24 @@
     },
     {
       "file": "client/src/pages/ReadArticle.tsx",
-      "lines": 332,
+      "lines": 325,
       "responsibility": "web route UI",
       "sideEffects": [
         "network",
         "UI"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "client/src/test/readArticleLevel.test.tsx"
+      ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": [
         {
           "name": "ReadArticle",
           "callers": 4,
-          "testReferences": [],
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx"
+          ],
           "disposition": "retain"
         },
         {
@@ -5048,6 +5155,7 @@
         "UI"
       ],
       "testCoverage": [
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/readerSelection.test.ts",
         "ios/Polycast/Tests/PolycastTests.swift",
         "ios/Polycast/UITests/ReaderPopupUITests.swift"
@@ -5269,7 +5377,7 @@
     },
     {
       "file": "client/src/pages/VoicePractice.tsx",
-      "lines": 400,
+      "lines": 401,
       "responsibility": "web route UI",
       "sideEffects": [
         "UI"
@@ -5306,7 +5414,7 @@
     },
     {
       "file": "client/src/pages/Watch.tsx",
-      "lines": 185,
+      "lines": 179,
       "responsibility": "web route UI",
       "sideEffects": [
         "UI"
@@ -5738,6 +5846,56 @@
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": []
+    },
+    {
+      "file": "client/src/test/readArticleLevel.test.tsx",
+      "lines": 139,
+      "responsibility": "test",
+      "sideEffects": [
+        "events",
+        "UI"
+      ],
+      "testCoverage": [
+        "client/src/test/groupCallLifecycle.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
+        "client/src/test/wordFormsDialog.test.tsx",
+        "ios/Polycast/Tests/PolycastTests.swift",
+        "server/lib/srsUpdate.test.js",
+        "server/test/scheduleTriggerMigration.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "flush",
+          "callers": 0,
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx",
+            "ios/Polycast/Tests/PolycastTests.swift"
+          ],
+          "disposition": "retain"
+        },
+        {
+          "name": "renderReader",
+          "callers": 0,
+          "testReferences": [
+            "client/src/test/readArticleLevel.test.tsx"
+          ],
+          "disposition": "retain"
+        },
+        {
+          "name": "trigger",
+          "callers": 10,
+          "testReferences": [
+            "client/src/test/groupCallLifecycle.test.tsx",
+            "client/src/test/readArticleLevel.test.tsx",
+            "client/src/test/wordFormsDialog.test.tsx",
+            "server/lib/srsUpdate.test.js",
+            "server/test/scheduleTriggerMigration.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
     },
     {
       "file": "client/src/test/readerSelection.test.ts",
@@ -8422,6 +8580,7 @@
       ],
       "testCoverage": [
         "client/src/test/i18n.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/fallback-toast.test.mjs",
         "extension/test/localization.test.mjs",
         "extension/test/no-page-highlights.test.mjs",
@@ -10042,7 +10201,7 @@
         },
         {
           "name": "classrooms",
-          "callers": 89,
+          "callers": 92,
           "testReferences": [
             "server/test/auth.integration.test.js",
             "server/test/classroomEnrollment.test.js"
@@ -11232,6 +11391,7 @@
         "client/src/test/groupCallProvider.test.tsx",
         "client/src/test/learnReviewLayout.test.ts",
         "client/src/test/onlineDictionaryOnly.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/watchTranscript.test.ts",
         "client/src/test/wordFormsDialog.test.tsx",
@@ -11283,7 +11443,7 @@
         },
         {
           "name": "string",
-          "callers": 1966,
+          "callers": 1976,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/cbz.test.ts",
@@ -11293,6 +11453,7 @@
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
             "client/src/test/onlineDictionaryOnly.test.ts",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/sessionExpiration.test.tsx",
             "client/src/test/watchTranscript.test.ts",
             "client/src/test/wordFormsDialog.test.tsx",
@@ -11897,6 +12058,7 @@
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
         "client/src/test/localCbzStorage.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/settingsControls.test.ts",
         "client/src/test/studentsWorkspace.test.ts",
@@ -11990,12 +12152,13 @@
         },
         {
           "name": "on",
-          "callers": 292,
+          "callers": 293,
           "testReferences": [
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
             "client/src/test/localCbzStorage.test.ts",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/sessionExpiration.test.tsx",
             "client/src/test/settingsControls.test.ts",
             "client/src/test/studentsWorkspace.test.ts",
@@ -12498,7 +12661,7 @@
         },
         {
           "name": "close",
-          "callers": 81,
+          "callers": 83,
           "testReferences": [
             "client/src/test/cbz.test.ts",
             "server/lib/shutdown.test.js",
@@ -12548,6 +12711,7 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/readerSelection.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
@@ -12624,6 +12788,7 @@
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/readerSelection.test.ts",
             "client/src/test/sessionExpiration.test.tsx",
             "client/src/test/studentDetailVocabulary.test.tsx",
@@ -12661,6 +12826,7 @@
         "client/src/test/epub.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/readerSelection.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/studentDetailVocabulary.test.tsx",
@@ -12727,6 +12893,7 @@
             "client/src/test/epub.test.ts",
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/readerSelection.test.ts",
             "client/src/test/sessionExpiration.test.tsx",
             "client/src/test/studentDetailVocabulary.test.tsx",
@@ -12954,6 +13121,7 @@
         "client/src/test/dictionaryEntryEditor.test.tsx",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/readerSelection.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/studentDetailVocabulary.test.tsx",
@@ -13013,6 +13181,7 @@
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
+            "client/src/test/readArticleLevel.test.tsx",
             "client/src/test/readerSelection.test.ts",
             "client/src/test/sessionExpiration.test.tsx",
             "client/src/test/studentDetailVocabulary.test.tsx",
@@ -15227,7 +15396,7 @@
         },
         {
           "name": "close",
-          "callers": 81,
+          "callers": 83,
           "testReferences": [
             "client/src/test/cbz.test.ts",
             "server/lib/shutdown.test.js",
@@ -17553,7 +17722,7 @@
         },
         {
           "name": "CEFR_LEVELS",
-          "callers": 5,
+          "callers": 3,
           "testReferences": [],
           "disposition": "retain"
         },
@@ -17609,6 +17778,7 @@
         "client/src/test/flashcardBackgroundPreload.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/readerSelection.test.ts",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/settingsControls.test.ts",
@@ -17964,6 +18134,7 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/homeReviewFirst.test.ts",
         "client/src/test/localCbzStorage.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/background.test.mjs",
         "extension/test/page-highlights.test.mjs",
         "extension/test/popup-landscape-layout.test.mjs",
@@ -18914,7 +19085,7 @@
         },
         {
           "name": "CEFR_LEVELS",
-          "callers": 5,
+          "callers": 3,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -24745,6 +24916,7 @@
       "testCoverage": [
         "client/src/test/dailyGoal.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
+        "client/src/test/readArticleLevel.test.tsx",
         "client/src/test/sessionExpiration.test.tsx",
         "server/lib/gemini.test.js",
         "server/lib/srsUpdate.test.js",
@@ -24938,6 +25110,7 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/homeReviewFirst.test.ts",
         "client/src/test/localCbzStorage.test.ts",
+        "client/src/test/readArticleLevel.test.tsx",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
         "server/lib/gemini.test.js",
