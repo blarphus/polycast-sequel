@@ -16,9 +16,10 @@ import EditModal from '../components/classwork/EditModal';
 import { TopicSection } from '../components/classwork/TopicSection';
 import ClassroomPicker from '../components/classroom/ClassroomPicker';
 import ClassroomSetupBanner from '../components/classroom/ClassroomSetupBanner';
-import { PlusIcon, ChevronDownIcon, ChevronLeftIcon, CloseIcon, PeopleIcon } from '../components/icons';
+import { PlusIcon, ChevronDownIcon, CloseIcon, PeopleIcon } from '../components/icons';
 import { toErrorMessage } from '../utils/errors';
 import ClassDocumentsTab from '../components/classroom/ClassDocumentsTab';
+import BackButton from '../components/BackButton';
 
 // ---------------------------------------------------------------------------
 // Main Classwork component
@@ -411,9 +412,7 @@ export default function Classwork() {
       <div className="classwork-header">
         <div className="classwork-header-main">
           <div>
-            <button className="channel-back-btn" onClick={() => navigate(-1)}>
-              <ChevronLeftIcon size={18} /> Back
-            </button>
+            <BackButton onClick={() => navigate(-1)} />
             <h1 className="classwork-title">Classwork</h1>
           </div>
           <ClassroomPicker

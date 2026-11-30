@@ -9,8 +9,8 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getLessonVideos, TrendingVideo } from '../api';
-import { ChevronLeftIcon } from '../components/icons';
 import { VideoGridCard, VideoGridSkeleton } from '../components/video/VideoGridCard';
+import BackButton from '../components/BackButton';
 import { useVideoClick } from '../hooks/useVideoClick';
 
 
@@ -50,10 +50,7 @@ export default function Lesson() {
 
   return (
     <div className="browse-page">
-      <button className="channel-back-btn" onClick={() => navigate(-1)}>
-        <ChevronLeftIcon size={18} />
-        Back
-      </button>
+      <BackButton onClick={() => navigate(-1)} />
 
       <h2 className="browse-section-title">{lessonTitle || 'Lesson'}</h2>
 

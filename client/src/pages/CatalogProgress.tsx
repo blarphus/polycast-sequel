@@ -7,7 +7,7 @@ import {
   type CatalogLanguageProgress,
   type CatalogPhaseProgress,
 } from '../api/frequencyCatalog';
-import { ChevronLeftIcon } from '../components/icons';
+import BackButton from '../components/BackButton';
 import { createScopedRuntimeLogger } from '../utils/scopedRuntimeLogger';
 import '../styles/catalogProgress.css';
 
@@ -234,9 +234,7 @@ export default function CatalogProgress() {
     <main className="catalog-page">
       <div className="catalog-page-inner">
         <header className="catalog-page-header">
-          <button className="channel-back-btn" onClick={() => navigate(-1)}>
-            <ChevronLeftIcon size={18} /> Back
-          </button>
+          <BackButton onClick={() => navigate(-1)} />
           <div>
             <span className="catalog-eyebrow">Frequency infrastructure</span>
             <h1>Dictionary ranking build</h1>

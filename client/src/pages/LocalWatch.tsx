@@ -21,6 +21,7 @@ import { mergeTranscriptSegmentsForDisplay } from '../watchTranscript';
 import { getLocalVideo, loadDirHandle, loadFromDirHandle, getVideoProgress } from '../utils/localVideoStore';
 import { parseSrt } from '../utils/srtParser';
 import { FullscreenIcon, FullscreenExitIcon } from '../components/icons';
+import BackButton from '../components/BackButton';
 
 export default function LocalWatch() {
   const { filename } = useParams<{ filename: string }>();
@@ -201,14 +202,7 @@ export default function LocalWatch() {
   return (
     <div className="watch-page">
       <div className="watch-topbar">
-        <button
-          className="watch-back-btn"
-          onClick={() => navigate('/local-videos')}
-          aria-label="Back to local videos"
-        >
-          <span className="watch-back-arrow" aria-hidden="true">&larr;</span>
-          <span>Back</span>
-        </button>
+        <BackButton onClick={() => navigate('/local-videos')} ariaLabel="Back to local videos" />
       </div>
 
       {/* HTML5 Video Player with fullscreen container */}

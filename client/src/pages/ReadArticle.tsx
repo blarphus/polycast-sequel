@@ -13,9 +13,9 @@ import { getNewsArticle, streamNewsArticleRewrite, type ArticleDetail } from '..
 import type { PopupState } from '../textTokens';
 import TokenizedText from '../components/TokenizedText';
 import WordPopup from '../components/WordPopup';
+import BackButton from '../components/BackButton';
+import ArticleLevelMenu, { ORIGINAL_LEVEL } from '../components/ArticleLevelMenu';
 import { toErrorMessage } from '../utils/errors';
-
-const CEFR_LEVELS = ['Original', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 interface NavState {
   title?: string;
@@ -32,8 +32,9 @@ export default function ReadArticle() {
   const { user, loading: authLoading } = useAuth();
   const { savedWordsSet, isWordSaved, isDefinitionSaved, addWord, addOptimistic, removeWord } = useSavedWords();
 
-  const profileLevel = user?.cefr_level || 'Original';
-  const [selectedLevel, setSelectedLevel] = useState('Original');
+  // Articles open as published. A rewrite is requested only when the reader
+  // picks a level from the menu.
+  const [selectedLevel, setSelectedLevel] = useState(ORIGINAL_LEVEL);
   const [article, setArticle] = useState<ArticleDetail | null>(
     navState.title
       ? { title: navState.title, source: navState.source || '', link: navState.link || '', image: navState.image || null, body: null, level: null }
@@ -102,7 +103,7 @@ export default function ReadArticle() {
     }
 
     try {
-      if (level !== 'Original') {
+      if (level !== ORIGINAL_LEVEL) {
         const controller = new AbortController();
         streamAbortRef.current = controller;
 
@@ -149,16 +150,15 @@ export default function ReadArticle() {
   useEffect(() => {
     if (!lang || authLoading || Number.isNaN(idx)) return;
 
-    setSelectedLevel(profileLevel);
+    setSelectedLevel(ORIGINAL_LEVEL);
     setPopup(null);
-    fetchArticle(profileLevel, false);
+    fetchArticle(ORIGINAL_LEVEL, false);
     return () => {
       clearStreamState();
     };
-  }, [authLoading, clearStreamState, fetchArticle, idx, lang, profileLevel]);
+  }, [authLoading, clearStreamState, fetchArticle, idx, lang]);
 
-  function handleLevelChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const level = e.target.value;
+  function handleLevelChange(level: string) {
     setSelectedLevel(level);
     setPopup(null);
     fetchArticle(level, true);
@@ -171,8 +171,8 @@ export default function ReadArticle() {
 
   const paragraphs = article?.body?.split(/\n\n+/) || [];
   const hasBody = article?.body != null && article.body.length > 0;
-  const isRewriting = bodyLoading && selectedLevel !== 'Original';
-  const isRewritten = !bodyLoading && selectedLevel !== 'Original' && hasBody;
+  const isRewriting = bodyLoading && selectedLevel !== ORIGINAL_LEVEL;
+  const isRewritten = !bodyLoading && selectedLevel !== ORIGINAL_LEVEL && hasBody;
 
   // Show the header if we have metadata from nav state or from the API
   const showHeader = article != null;
@@ -181,20 +181,13 @@ export default function ReadArticle() {
     <div className="read-page">
       {/* Top bar */}
       <div className="read-topbar">
-        <button className="watch-back-btn" onClick={() => navigate(-1)}>
-          <span className="watch-back-arrow">&lsaquo;</span> Back
-        </button>
+        <BackButton onClick={() => navigate(-1)} />
 
-        <select
-          className="read-level-selector"
+        <ArticleLevelMenu
           value={selectedLevel}
           onChange={handleLevelChange}
           disabled={authLoading || (!hasBody && bodyLoading)}
-        >
-          {CEFR_LEVELS.map((lvl) => (
-            <option key={lvl} value={lvl}>{lvl}</option>
-          ))}
-        </select>
+        />
       </div>
 
       {/* Full-page loading only if we have no metadata at all */}
@@ -257,9 +250,9 @@ export default function ReadArticle() {
                       className="read-level-banner-link"
                       type="button"
                       onClick={() => {
-                        setSelectedLevel('Original');
+                        setSelectedLevel(ORIGINAL_LEVEL);
                         setPopup(null);
-                        fetchArticle('Original', true);
+                        fetchArticle(ORIGINAL_LEVEL, true);
                       }}
                     >
                       See original text

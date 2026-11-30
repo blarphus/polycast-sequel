@@ -12,6 +12,7 @@ import TranscriptStatus from '../components/watch/TranscriptStatus';
 import WordPopup from '../components/WordPopup';
 import { PopupState, lastNWords } from '../textTokens';
 import { TargetIcon } from '../components/icons';
+import BackButton from '../components/BackButton';
 import { useTranscriptAutoScroll } from '../hooks/useTranscriptAutoScroll';
 import { useWatchVideoData } from '../hooks/useWatchVideoData';
 import { useYouTubePlayer } from '../hooks/useYouTubePlayer';
@@ -104,14 +105,7 @@ export default function Watch() {
   return (
     <div className="watch-page">
       <div className="watch-topbar">
-        <button
-          className="watch-back-btn"
-          onClick={() => navigate('/')}
-          aria-label="Back to home"
-        >
-          <span className="watch-back-arrow" aria-hidden="true">←</span>
-          <span>Back</span>
-        </button>
+        <BackButton onClick={() => navigate('/')} ariaLabel="Back to home" />
       </div>
 
       {/* YouTube Player */}

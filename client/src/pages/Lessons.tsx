@@ -9,8 +9,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getLessons, LessonSummary } from '../api';
-import { ChevronLeftIcon } from '../components/icons';
 import LessonCard from '../components/cards/LessonCard';
+import BackButton from '../components/BackButton';
 
 export default function Lessons() {
   const { user } = useAuth();
@@ -40,10 +40,7 @@ export default function Lessons() {
 
   return (
     <div className="browse-page">
-      <button className="channel-back-btn" onClick={() => navigate(-1)}>
-        <ChevronLeftIcon size={18} />
-        Back
-      </button>
+      <BackButton onClick={() => navigate(-1)} />
 
       <h2 className="browse-section-title">Lesson Playlists</h2>
 

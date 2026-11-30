@@ -18,6 +18,8 @@
   align-items: center;
 }
 
+/* TODO(audit): unused since the Back control moved to components/BackButton.tsx
+   (styles/back-button.css). Remove in a future cleanup.
 .watch-back-btn {
   display: inline-flex;
   align-items: center;
@@ -36,6 +38,7 @@
   font-size: 1.1rem;
   line-height: 1;
 }
+*/
 
 /* ---- YouTube player wrapper (16:9) ---- */
 
