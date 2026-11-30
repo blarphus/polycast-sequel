@@ -2,7 +2,7 @@
   "generatedAt": "deterministic-from-worktree",
   "totals": {
     "files": 585,
-    "lines": 91171,
+    "lines": 91176,
     "declarations": 2460,
     "extractCandidates": 0,
     "reviewedOversizedFiles": 39,
@@ -804,7 +804,8 @@
         "server/lib/learnerDefinitionPrompt.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
-        "server/test/learningSessionService.test.js"
+        "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -870,7 +871,8 @@
             "server/lib/learnerDefinitionPrompt.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
-            "server/test/learningSessionService.test.js"
+            "server/test/learningSessionService.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -3605,7 +3607,8 @@
       "testCoverage": [
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
-        "ios/Polycast/UITests/PolycastUITests.swift"
+        "ios/Polycast/UITests/PolycastUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -3618,11 +3621,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -9471,7 +9475,8 @@
         "server/lib/learnerDefinitionPrompt.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
-        "server/test/learningSessionService.test.js"
+        "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -9521,7 +9526,8 @@
             "server/lib/learnerDefinitionPrompt.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
-            "server/test/learningSessionService.test.js"
+            "server/test/learningSessionService.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -10411,6 +10417,7 @@
         "server/lib/idempotency.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js",
         "server/test/userLibraryBookService.test.js"
       ],
@@ -10431,11 +10438,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -11100,6 +11108,7 @@
         "server/test/callSignaling.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -11121,11 +11130,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -11940,7 +11950,7 @@
         },
         {
           "name": "on",
-          "callers": 288,
+          "callers": 289,
           "testReferences": [
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
@@ -12507,7 +12517,8 @@
         "server/services/dictionaryWordService.test.js",
         "server/services/mediaWorkerService.test.js",
         "server/test/classBookService.test.js",
-        "server/test/dictionaryPagination.integration.test.js"
+        "server/test/dictionaryPagination.integration.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -12526,11 +12537,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -12756,7 +12768,8 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
         "ios/Polycast/UITests/PolycastUITests.swift",
-        "ios/Polycast/UITests/ReaderPopupUITests.swift"
+        "ios/Polycast/UITests/ReaderPopupUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -12775,11 +12788,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -12842,7 +12856,8 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
         "ios/Polycast/UITests/PolycastUITests.swift",
-        "ios/Polycast/UITests/ReaderPopupUITests.swift"
+        "ios/Polycast/UITests/ReaderPopupUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -12855,11 +12870,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -13506,7 +13522,8 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
         "ios/Polycast/UITests/PolycastUITests.swift",
-        "ios/Polycast/UITests/ReaderPopupUITests.swift"
+        "ios/Polycast/UITests/ReaderPopupUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -13525,11 +13542,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -13667,7 +13685,8 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
-        "ios/Polycast/UITests/PolycastUITests.swift"
+        "ios/Polycast/UITests/PolycastUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -13772,11 +13791,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -14590,7 +14610,8 @@
       "testCoverage": [
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
-        "ios/Polycast/UITests/PolycastUITests.swift"
+        "ios/Polycast/UITests/PolycastUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -14615,11 +14636,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -14666,11 +14688,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -14789,7 +14812,8 @@
       "testCoverage": [
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
-        "ios/Polycast/UITests/PolycastUITests.swift"
+        "ios/Polycast/UITests/PolycastUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One stateful screen/component lifecycle; reusable domain, card, popup, and transport seams are extracted.",
@@ -14886,11 +14910,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -15404,7 +15429,8 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
         "server/services/dictionaryMediaService.test.js",
-        "server/test/learningSessionService.test.js"
+        "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One stateful screen/component lifecycle; reusable domain, card, popup, and transport seams are extracted.",
@@ -15533,11 +15559,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -15661,6 +15688,7 @@
         "extension/test/popup-anchor-callout.test.mjs",
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/services/dictionaryWordService.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/wordSemanticsSensePicker.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -15716,11 +15744,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -15975,7 +16004,8 @@
       "testCoverage": [
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/runtimeDiagnostics.test.ts",
-        "ios/Polycast/UITests/PolycastUITests.swift"
+        "ios/Polycast/UITests/PolycastUITests.swift",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -15994,11 +16024,12 @@
         },
         {
           "name": "load",
-          "callers": 144,
+          "callers": 145,
           "testReferences": [
             "client/src/test/flashcardAutoplay.test.ts",
             "client/src/test/runtimeDiagnostics.test.ts",
-            "ios/Polycast/UITests/PolycastUITests.swift"
+            "ios/Polycast/UITests/PolycastUITests.swift",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -17507,7 +17538,7 @@
     },
     {
       "file": "server/app.js",
-      "lines": 126,
+      "lines": 129,
       "responsibility": "application support",
       "sideEffects": [
         "logging"
@@ -24969,7 +25000,8 @@
         "server/lib/learnerDefinitionPrompt.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
-        "server/test/learningSessionService.test.js"
+        "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -25001,7 +25033,8 @@
             "server/lib/learnerDefinitionPrompt.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
-            "server/test/learningSessionService.test.js"
+            "server/test/learningSessionService.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -25299,7 +25332,7 @@
     },
     {
       "file": "server/test/trustProxy.test.js",
-      "lines": 36,
+      "lines": 38,
       "responsibility": "test",
       "sideEffects": [
         "network"

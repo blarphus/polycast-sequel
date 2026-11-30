@@ -34,12 +34,15 @@ import { configuredOrigins } from './lib/origins.js';
 
 export function createApp({ clientDist = path.resolve('client/dist') } = {}) {
   const app = express();
-  // Render's proxy is the single hop in front of this server and appends the
-  // caller's address to X-Forwarded-For. Trusting exactly that one hop makes
-  // req.ip the real client, so rate limits (login, signup, media) are per
-  // client instead of shared by everyone behind Render's proxy, and a client
-  // cannot pick its own address by sending a forged X-Forwarded-For.
-  app.set('trust proxy', 1);
+  // Requests reach this server through two proxies: Cloudflare, then Render's
+  // load balancer. Cloudflare appends the caller's address to X-Forwarded-For
+  // and Render's balancer appends Cloudflare's edge address. Trusting exactly
+  // those two hops makes req.ip the real client, so rate limits (login,
+  // signup, media) are per client instead of shared or per Cloudflare edge,
+  // and a forged X-Forwarded-For entry sent by the client is ignored.
+  // Verified on the live service by checking that RateLimit-Remaining
+  // decrements across requests and ignores a forged leading entry.
+  app.set('trust proxy', 2);
   const allowedOrigins = configuredOrigins();
 
   app.use(cors({
