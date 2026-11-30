@@ -12,6 +12,11 @@ import redisClient from '../redis.js';
 import logger from '../logger.js';
 import { setSocketServer } from './serverState.js';
 import { configuredOrigins } from '../lib/origins.js';
+import { createCleanupTracker } from './cleanupTracker.js';
+
+// Disconnect handlers write to Redis and PostgreSQL after the socket is gone.
+// Shutdown waits for them (closeSocketServer) before closing those clients.
+const disconnectCleanup = createCleanupTracker(logger);
 
 
 /**
@@ -92,17 +97,29 @@ export function setupSocket(server) {
 
     // Socket.IO clears room membership before `disconnect`; capture and clean
     // group rooms during `disconnecting` while that authoritative state exists.
-    socket.on('disconnecting', async () => {
-      await handleGroupCallDisconnect(io, socket);
+    socket.on('disconnecting', () => {
+      disconnectCleanup.track('group-call', handleGroupCallDisconnect(io, socket));
     });
 
     // Handle disconnection
-    socket.on('disconnect', async () => {
+    socket.on('disconnect', () => {
       logger.info(`Socket disconnected: ${socket.id} (user: ${socket.userId})`);
-      handleDisconnect(io, socket, redisClient);
-      handleCallDisconnect(io, socket, pool);
+      disconnectCleanup.track('presence', handleDisconnect(io, socket, redisClient));
+      disconnectCleanup.track('call', handleCallDisconnect(io, socket, pool));
     });
   });
 
   return io;
+}
+
+/**
+ * Close Socket.IO and the HTTP server it is attached to, then wait for the
+ * disconnect handlers that closing fired, so Redis and PostgreSQL are still
+ * open while they run.
+ *
+ * @param {Server} io
+ */
+export async function closeSocketServer(io) {
+  await io.close();
+  await disconnectCleanup.drain();
 }
