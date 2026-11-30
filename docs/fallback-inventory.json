@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:40:16.860Z",
+  "generatedAt": "2026-11-30T20:10:23.172Z",
   "totals": {
     "occurrences": 61,
     "uniqueCodes": 56,
@@ -185,7 +185,7 @@
     {
       "code": "gemini_definition_fallback_used",
       "file": "server/enrichWord.js",
-      "line": 602,
+      "line": 632,
       "structured": true,
       "logged": true,
       "visible": true
@@ -193,7 +193,7 @@
     {
       "code": "gemini_dictionary_entry_fallback_used",
       "file": "server/enrichWord.js",
-      "line": 655,
+      "line": 685,
       "structured": true,
       "logged": true,
       "visible": true

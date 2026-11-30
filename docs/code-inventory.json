@@ -1,9 +1,9 @@
 {
   "generatedAt": "deterministic-from-worktree",
   "totals": {
-    "files": 585,
-    "lines": 91176,
-    "declarations": 2460,
+    "files": 591,
+    "lines": 91553,
+    "declarations": 2466,
     "extractCandidates": 0,
     "reviewedOversizedFiles": 39,
     "zeroCallerCandidates": 5
@@ -172,6 +172,7 @@
         "extension/test/transcript-contract.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
         "server/lib/authResponse.test.js",
+        "server/lib/shutdown.test.js",
         "server/services/mediaWorkerService.test.js",
         "server/test/ttsService.test.js"
       ],
@@ -236,6 +237,7 @@
         "extension/test/page-highlights.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
         "server/lib/httpErrors.test.js",
+        "server/lib/imagePick.test.js",
         "server/lib/origins.test.js",
         "server/services/classroomStudentStats.test.js",
         "server/services/dictionaryMediaService.test.js",
@@ -293,6 +295,8 @@
         "client/src/test/localCbzStorage.test.ts",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
+        "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/dictionaryPagination.integration.test.js",
@@ -437,6 +441,7 @@
         "extension/test/page-highlights.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
         "server/lib/authResponse.test.js",
+        "server/lib/imagePick.test.js",
         "server/lib/sharedDictionaryEntries.test.js",
         "server/test/apnsVoip.test.js",
         "server/test/auth.integration.test.js",
@@ -920,7 +925,8 @@
         "server/test/dictionaryQueries.test.js",
         "server/test/dictionaryScheduleDiagnostic.test.js",
         "server/test/enrichRequiredFields.test.js",
-        "server/test/frequencyFamilyMigration.test.js"
+        "server/test/frequencyFamilyMigration.test.js",
+        "server/test/resolveSavedLemma.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -961,7 +967,8 @@
           "name": "enrichWord",
           "callers": 29,
           "testReferences": [
-            "server/test/enrichRequiredFields.test.js"
+            "server/test/enrichRequiredFields.test.js",
+            "server/test/resolveSavedLemma.test.js"
           ],
           "disposition": "retain"
         },
@@ -1204,6 +1211,8 @@
         "client/src/test/localCbzStorage.test.ts",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
+        "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/dictionaryPagination.integration.test.js",
@@ -4205,9 +4214,11 @@
         "extension/test/page-highlights.test.mjs",
         "extension/test/popup-landscape-layout.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
+        "server/lib/shutdown.test.js",
         "server/lib/srsUpdate.test.js",
         "server/services/dictionaryMediaService.test.js",
         "server/test/dictionaryScheduleDiagnostic.test.js",
+        "server/test/resolveSavedLemma.test.js",
         "server/test/trustProxy.test.js",
         "server/test/userLibraryBookService.test.js"
       ],
@@ -5372,8 +5383,10 @@
         "client/src/test/groupCallProvider.test.tsx",
         "client/src/test/onlineDictionaryOnly.test.ts",
         "server/lib/authResponse.test.js",
+        "server/lib/shutdown.test.js",
         "server/test/callSignaling.test.js",
-        "server/test/groupCallSocket.test.js"
+        "server/test/groupCallSocket.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -6020,7 +6033,9 @@
       "testCoverage": [
         "client/src/test/aiSpeech.test.ts",
         "client/src/test/flashcardBackgroundPreload.test.ts",
-        "client/src/test/onlineDictionaryOnly.test.ts"
+        "client/src/test/onlineDictionaryOnly.test.ts",
+        "server/lib/shutdown.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -6033,8 +6048,11 @@
         },
         {
           "name": "cleanup",
-          "callers": 28,
-          "testReferences": [],
+          "callers": 38,
+          "testReferences": [
+            "server/lib/shutdown.test.js",
+            "server/test/socketCleanupTracker.test.js"
+          ],
           "disposition": "retain"
         },
         {
@@ -6809,6 +6827,7 @@
       "sideEffects": [],
       "testCoverage": [
         "server/lib/httpErrors.test.js",
+        "server/lib/shutdown.test.js",
         "server/lib/srsUpdate.test.js",
         "server/services/dictionaryMediaService.test.js",
         "server/test/correlation.test.js"
@@ -8319,6 +8338,7 @@
         "extension/test/background.test.mjs",
         "extension/test/no-page-highlights.test.mjs",
         "extension/test/selection.test.mjs",
+        "server/lib/imagePick.test.js",
         "server/test/wordSemanticsSensePicker.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -9605,9 +9625,11 @@
         "extension/test/background.test.mjs",
         "extension/test/popup-position-stability.test.mjs",
         "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryMediaService.test.js",
         "server/test/enrichRequiredFields.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/resolveSavedLemma.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -9695,7 +9717,8 @@
           "name": "enrichWord",
           "callers": 29,
           "testReferences": [
-            "server/test/enrichRequiredFields.test.js"
+            "server/test/enrichRequiredFields.test.js",
+            "server/test/resolveSavedLemma.test.js"
           ],
           "disposition": "retain"
         },
@@ -9713,11 +9736,12 @@
         },
         {
           "name": "Response",
-          "callers": 19,
+          "callers": 23,
           "testReferences": [
             "client/src/test/sessionExpiration.test.tsx",
             "extension/test/background.test.mjs",
             "server/lib/gemini.test.js",
+            "server/lib/imagePick.test.js",
             "server/services/dictionaryMediaService.test.js",
             "server/test/learningSessionService.test.js",
             "server/test/ttsService.test.js"
@@ -10193,7 +10217,9 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/flashcardBackgroundPreload.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
-        "client/src/test/groupCallProvider.test.tsx"
+        "client/src/test/groupCallProvider.test.tsx",
+        "server/lib/shutdown.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -10256,10 +10282,12 @@
         },
         {
           "name": "stop",
-          "callers": 68,
+          "callers": 71,
           "testReferences": [
             "client/src/test/groupCallLifecycle.test.tsx",
-            "client/src/test/groupCallProvider.test.tsx"
+            "client/src/test/groupCallProvider.test.tsx",
+            "server/lib/shutdown.test.js",
+            "server/test/socketCleanupTracker.test.js"
           ],
           "disposition": "retain"
         },
@@ -10309,8 +10337,10 @@
         "client/src/test/flashcardAutoplay.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "server/lib/shutdown.test.js",
         "server/test/auth.integration.test.js",
-        "server/test/dictionaryPagination.integration.test.js"
+        "server/test/dictionaryPagination.integration.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -10343,10 +10373,12 @@
         },
         {
           "name": "stop",
-          "callers": 68,
+          "callers": 71,
           "testReferences": [
             "client/src/test/groupCallLifecycle.test.tsx",
-            "client/src/test/groupCallProvider.test.tsx"
+            "client/src/test/groupCallProvider.test.tsx",
+            "server/lib/shutdown.test.js",
+            "server/test/socketCleanupTracker.test.js"
           ],
           "disposition": "retain"
         },
@@ -10415,6 +10447,7 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
         "server/lib/idempotency.test.js",
+        "server/lib/imagePick.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/trustProxy.test.js",
@@ -10527,7 +10560,7 @@
         },
         {
           "name": "delete",
-          "callers": 96,
+          "callers": 100,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/dailyGoal.test.ts",
@@ -10538,6 +10571,7 @@
             "extension/test/background.test.mjs",
             "server/lib/gemini.test.js",
             "server/lib/idempotency.test.js",
+            "server/lib/imagePick.test.js",
             "server/test/groupCallSocket.test.js",
             "server/test/learningSessionService.test.js",
             "server/test/ttsService.test.js"
@@ -11104,6 +11138,7 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
         "server/lib/idempotency.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryWordService.test.js",
         "server/test/callSignaling.test.js",
         "server/test/groupCallSocket.test.js",
@@ -11156,7 +11191,7 @@
         },
         {
           "name": "delete",
-          "callers": 96,
+          "callers": 100,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/dailyGoal.test.ts",
@@ -11167,6 +11202,7 @@
             "extension/test/background.test.mjs",
             "server/lib/gemini.test.js",
             "server/lib/idempotency.test.js",
+            "server/lib/imagePick.test.js",
             "server/test/groupCallSocket.test.js",
             "server/test/learningSessionService.test.js",
             "server/test/ttsService.test.js"
@@ -11230,7 +11266,7 @@
         },
         {
           "name": "data",
-          "callers": 840,
+          "callers": 841,
           "testReferences": [
             "client/src/test/groupCallLifecycle.test.tsx",
             "client/src/test/groupCallProvider.test.tsx",
@@ -11247,7 +11283,7 @@
         },
         {
           "name": "string",
-          "callers": 1957,
+          "callers": 1966,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/cbz.test.ts",
@@ -11870,6 +11906,8 @@
         "extension/test/popup-performance.test.mjs",
         "extension/test/popup-position-stability.test.mjs",
         "extension/test/word-popup-localized-definition.test.mjs",
+        "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/lib/srsAlgorithm.test.js",
         "server/lib/srsUpdate.test.js",
         "server/services/dictionaryStudyService.test.js",
@@ -11879,6 +11917,7 @@
         "server/test/enrichRequiredFields.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/scheduleTriggerMigration.test.js",
+        "server/test/socketCleanupTracker.test.js",
         "server/test/userLibraryBookService.test.js",
         "server/test/wiktionaryGlossLocalization.test.js"
       ],
@@ -11916,12 +11955,13 @@
         },
         {
           "name": "disconnect",
-          "callers": 33,
+          "callers": 39,
           "testReferences": [
             "extension/test/popup-anchor-callout.test.mjs",
             "extension/test/popup-performance.test.mjs",
             "extension/test/popup-position-stability.test.mjs",
-            "extension/test/word-popup-localized-definition.test.mjs"
+            "extension/test/word-popup-localized-definition.test.mjs",
+            "server/test/socketCleanupTracker.test.js"
           ],
           "disposition": "retain"
         },
@@ -11950,7 +11990,7 @@
         },
         {
           "name": "on",
-          "callers": 289,
+          "callers": 292,
           "testReferences": [
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
@@ -11962,6 +12002,7 @@
             "client/src/test/ttsFallbackToast.test.tsx",
             "extension/test/activation.test.mjs",
             "extension/test/popup-anchor-callout.test.mjs",
+            "server/lib/imagePick.test.js",
             "server/lib/srsAlgorithm.test.js",
             "server/lib/srsUpdate.test.js",
             "server/test/callSignaling.test.js",
@@ -11976,10 +12017,12 @@
         },
         {
           "name": "off",
-          "callers": 84,
+          "callers": 92,
           "testReferences": [
             "client/src/test/groupCallLifecycle.test.tsx",
-            "client/src/test/groupCallProvider.test.tsx"
+            "client/src/test/groupCallProvider.test.tsx",
+            "server/lib/gemini.test.js",
+            "server/lib/imagePick.test.js"
           ],
           "disposition": "retain"
         },
@@ -12305,6 +12348,7 @@
         "client/src/test/cbz.test.ts",
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
+        "server/lib/shutdown.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
         "server/test/trustProxy.test.js"
@@ -12454,9 +12498,10 @@
         },
         {
           "name": "close",
-          "callers": 80,
+          "callers": 81,
           "testReferences": [
             "client/src/test/cbz.test.ts",
+            "server/lib/shutdown.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
             "server/test/trustProxy.test.js"
@@ -12631,6 +12676,7 @@
         "server/lib/gemini.test.js",
         "server/lib/httpErrors.test.js",
         "server/lib/idempotency.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryWordService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
@@ -12673,7 +12719,7 @@
         },
         {
           "name": "body",
-          "callers": 680,
+          "callers": 681,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/catalogProgress.test.tsx",
@@ -12696,6 +12742,7 @@
             "server/lib/gemini.test.js",
             "server/lib/httpErrors.test.js",
             "server/lib/idempotency.test.js",
+            "server/lib/imagePick.test.js",
             "server/services/dictionaryWordService.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
@@ -13252,6 +13299,7 @@
         "extension/test/background.test.mjs",
         "server/lib/gemini.test.js",
         "server/lib/idempotency.test.js",
+        "server/lib/imagePick.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/ttsService.test.js"
@@ -13351,7 +13399,7 @@
         },
         {
           "name": "delete",
-          "callers": 96,
+          "callers": 100,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/dailyGoal.test.ts",
@@ -13362,6 +13410,7 @@
             "extension/test/background.test.mjs",
             "server/lib/gemini.test.js",
             "server/lib/idempotency.test.js",
+            "server/lib/imagePick.test.js",
             "server/test/groupCallSocket.test.js",
             "server/test/learningSessionService.test.js",
             "server/test/ttsService.test.js"
@@ -14669,6 +14718,7 @@
         "server/lib/gemini.test.js",
         "server/test/correlation.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/socketCleanupTracker.test.js",
         "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -14711,6 +14761,7 @@
           "testReferences": [
             "server/lib/gemini.test.js",
             "server/test/correlation.test.js",
+            "server/test/socketCleanupTracker.test.js",
             "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
@@ -15098,6 +15149,7 @@
         "extension/test/word-popup-localized-definition.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
         "server/lib/httpErrors.test.js",
+        "server/lib/shutdown.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
@@ -15175,9 +15227,10 @@
         },
         {
           "name": "close",
-          "callers": 80,
+          "callers": 81,
           "testReferences": [
             "client/src/test/cbz.test.ts",
+            "server/lib/shutdown.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
             "server/test/trustProxy.test.js"
@@ -15428,6 +15481,7 @@
         "ios/Polycast/Tests/PolycastTests.swift",
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryMediaService.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/trustProxy.test.js"
@@ -15449,7 +15503,7 @@
         },
         {
           "name": "content",
-          "callers": 150,
+          "callers": 154,
           "testReferences": [
             "client/src/test/epub.test.ts",
             "client/src/test/groupCallProvider.test.tsx",
@@ -15465,6 +15519,7 @@
             "extension/test/selection.test.mjs",
             "ios/Polycast/Tests/PolycastTests.swift",
             "server/lib/gemini.test.js",
+            "server/lib/imagePick.test.js",
             "server/services/dictionaryMediaService.test.js",
             "server/test/learningSessionService.test.js"
           ],
@@ -16738,7 +16793,8 @@
         "server/lib/srsUpdate.test.js",
         "server/test/callSignaling.test.js",
         "server/test/dictionaryQueries.test.js",
-        "server/test/groupCallSocket.test.js"
+        "server/test/groupCallSocket.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One state machine whose teardown/cancellation invariants require a single owner; pure helpers are separate.",
@@ -16795,7 +16851,7 @@
         },
         {
           "name": "call",
-          "callers": 414,
+          "callers": 416,
           "testReferences": [
             "client/src/test/callSignalContract.test.ts",
             "client/src/test/dictionaryEntryEditor.test.tsx",
@@ -16805,7 +16861,8 @@
             "server/lib/srsUpdate.test.js",
             "server/test/callSignaling.test.js",
             "server/test/dictionaryQueries.test.js",
-            "server/test/groupCallSocket.test.js"
+            "server/test/groupCallSocket.test.js",
+            "server/test/socketCleanupTracker.test.js"
           ],
           "disposition": "retain"
         },
@@ -17760,14 +17817,15 @@
     },
     {
       "file": "server/enrichWord.js",
-      "lines": 890,
+      "lines": 927,
       "responsibility": "application support",
       "sideEffects": [
         "database",
         "logging"
       ],
       "testCoverage": [
-        "server/test/enrichRequiredFields.test.js"
+        "server/test/enrichRequiredFields.test.js",
+        "server/test/resolveSavedLemma.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One server domain pipeline; transport, persistence/query, provider, and diagnostic seams are already separated and tested.",
@@ -17853,6 +17911,14 @@
           "disposition": "retain"
         },
         {
+          "name": "resolveSavedLemma",
+          "callers": 1,
+          "testReferences": [
+            "server/test/resolveSavedLemma.test.js"
+          ],
+          "disposition": "retain"
+        },
+        {
           "name": "buildEnrichPrompt",
           "callers": 4,
           "testReferences": [],
@@ -17862,7 +17928,8 @@
           "name": "enrichWord",
           "callers": 29,
           "testReferences": [
-            "server/test/enrichRequiredFields.test.js"
+            "server/test/enrichRequiredFields.test.js",
+            "server/test/resolveSavedLemma.test.js"
           ],
           "disposition": "retain"
         },
@@ -17888,7 +17955,7 @@
     },
     {
       "file": "server/index.js",
-      "lines": 54,
+      "lines": 56,
       "responsibility": "application support",
       "sideEffects": [
         "logging"
@@ -17901,6 +17968,8 @@
         "extension/test/page-highlights.test.mjs",
         "extension/test/popup-landscape-layout.test.mjs",
         "extension/test/popup-performance.test.mjs",
+        "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/dictionaryPagination.integration.test.js",
@@ -18617,7 +18686,7 @@
     },
     {
       "file": "server/lib/gemini.js",
-      "lines": 358,
+      "lines": 375,
       "responsibility": "server domain/integration",
       "sideEffects": [
         "network",
@@ -18627,9 +18696,11 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "ios/Polycast/UITests/ReaderPopupUITests.swift",
         "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/lib/srsUpdate.test.js",
         "server/test/dictionaryFallbackNotice.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/resolveSavedLemma.test.js",
         "server/test/wordSemanticsSensePicker.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -18643,7 +18714,7 @@
         },
         {
           "name": "wait",
-          "callers": 8,
+          "callers": 11,
           "testReferences": [
             "ios/Polycast/UITests/PolycastUITests.swift",
             "ios/Polycast/UITests/ReaderPopupUITests.swift"
@@ -18680,7 +18751,7 @@
         },
         {
           "name": "callGeminiVision",
-          "callers": 6,
+          "callers": 10,
           "testReferences": [
             "server/lib/gemini.test.js"
           ],
@@ -18757,7 +18828,7 @@
     },
     {
       "file": "server/lib/gemini.test.js",
-      "lines": 273,
+      "lines": 316,
       "responsibility": "test",
       "sideEffects": [
         "network"
@@ -19190,19 +19261,46 @@
     },
     {
       "file": "server/lib/imagePick.js",
-      "lines": 106,
+      "lines": 108,
       "responsibility": "server domain/integration",
       "sideEffects": [
         "logging"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "server/lib/imagePick.test.js"
+      ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": [
         {
           "name": "pickBestImage",
-          "callers": 9,
-          "testReferences": [],
+          "callers": 12,
+          "testReferences": [
+            "server/lib/imagePick.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
+      "file": "server/lib/imagePick.test.js",
+      "lines": 49,
+      "responsibility": "test",
+      "sideEffects": [
+        "network"
+      ],
+      "testCoverage": [
+        "server/lib/imagePick.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "withMockedFetch",
+          "callers": 2,
+          "testReferences": [
+            "server/lib/imagePick.test.js"
+          ],
           "disposition": "retain"
         }
       ]
@@ -19758,6 +19856,50 @@
       "symbols": []
     },
     {
+      "file": "server/lib/shutdown.js",
+      "lines": 25,
+      "responsibility": "server domain/integration",
+      "sideEffects": [
+        "logging"
+      ],
+      "testCoverage": [
+        "server/lib/shutdown.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "shutdownServer",
+          "callers": 5,
+          "testReferences": [
+            "server/lib/shutdown.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
+      "file": "server/lib/shutdown.test.js",
+      "lines": 57,
+      "responsibility": "test",
+      "sideEffects": [],
+      "testCoverage": [
+        "server/lib/shutdown.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "fakes",
+          "callers": 2,
+          "testReferences": [
+            "server/lib/shutdown.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
       "file": "server/lib/spanishFrequencyFamilies.js",
       "lines": 242,
       "responsibility": "server domain/integration",
@@ -20165,7 +20307,9 @@
       "sideEffects": [
         "logging"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "server/lib/shutdown.test.js"
+      ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": []
@@ -21664,7 +21808,9 @@
       "sideEffects": [
         "logging"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "server/lib/shutdown.test.js"
+      ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": []
@@ -22304,6 +22450,7 @@
       "testCoverage": [
         "extension/test/page-highlights.test.mjs",
         "extension/test/popup-landscape-layout.test.mjs",
+        "server/lib/shutdown.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -22359,8 +22506,9 @@
         },
         {
           "name": "worker",
-          "callers": 27,
+          "callers": 30,
           "testReferences": [
+            "server/lib/shutdown.test.js",
             "server/test/ttsService.test.js"
           ],
           "disposition": "retain"
@@ -24664,6 +24812,29 @@
       ]
     },
     {
+      "file": "server/socket/cleanupTracker.js",
+      "lines": 39,
+      "responsibility": "application support",
+      "sideEffects": [
+        "logging"
+      ],
+      "testCoverage": [
+        "server/test/socketCleanupTracker.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "createCleanupTracker",
+          "callers": 2,
+          "testReferences": [
+            "server/test/socketCleanupTracker.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
       "file": "server/socket/emitToUser.js",
       "lines": 18,
       "responsibility": "application support",
@@ -24758,7 +24929,7 @@
     },
     {
       "file": "server/socket/index.js",
-      "lines": 109,
+      "lines": 126,
       "responsibility": "application support",
       "sideEffects": [
         "logging"
@@ -24769,6 +24940,8 @@
         "client/src/test/localCbzStorage.test.ts",
         "extension/test/background.test.mjs",
         "extension/test/popup-performance.test.mjs",
+        "server/lib/gemini.test.js",
+        "server/lib/imagePick.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/dictionaryPagination.integration.test.js",
@@ -24782,6 +24955,12 @@
         {
           "name": "setupSocket",
           "callers": 2,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "closeSocketServer",
+          "callers": 3,
           "testReferences": [],
           "disposition": "retain"
         }
@@ -24815,8 +24994,10 @@
         "logging"
       ],
       "testCoverage": [
+        "server/lib/shutdown.test.js",
         "server/test/callSignaling.test.js",
-        "server/test/groupCallSocket.test.js"
+        "server/test/groupCallSocket.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -24938,7 +25119,9 @@
         "logging"
       ],
       "testCoverage": [
-        "client/src/test/groupCallProvider.test.tsx"
+        "client/src/test/groupCallProvider.test.tsx",
+        "server/lib/shutdown.test.js",
+        "server/test/socketCleanupTracker.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -24969,8 +25152,11 @@
         },
         {
           "name": "cleanup",
-          "callers": 28,
-          "testReferences": [],
+          "callers": 38,
+          "testReferences": [
+            "server/lib/shutdown.test.js",
+            "server/test/socketCleanupTracker.test.js"
+          ],
           "disposition": "retain"
         }
       ]
@@ -25311,8 +25497,28 @@
       "symbols": []
     },
     {
+      "file": "server/test/resolveSavedLemma.test.js",
+      "lines": 60,
+      "responsibility": "test",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": []
+    },
+    {
       "file": "server/test/scheduleTriggerMigration.test.js",
       "lines": 15,
+      "responsibility": "test",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": []
+    },
+    {
+      "file": "server/test/socketCleanupTracker.test.js",
+      "lines": 29,
       "responsibility": "test",
       "sideEffects": [],
       "testCoverage": [],
