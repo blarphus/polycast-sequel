@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-24T16:43:01.897Z",
+  "generatedAt": "2026-11-30T19:40:16.860Z",
   "totals": {
-    "occurrences": 58,
-    "uniqueCodes": 54,
+    "occurrences": 61,
+    "uniqueCodes": 56,
     "incompleteOccurrences": 0
   },
   "entries": [
@@ -65,7 +65,7 @@
     {
       "code": "context_explanation_completion_retry",
       "file": "server/services/wordSemanticsService.js",
-      "line": 330,
+      "line": 341,
       "structured": true,
       "logged": true,
       "visible": true
@@ -185,7 +185,7 @@
     {
       "code": "gemini_definition_fallback_used",
       "file": "server/enrichWord.js",
-      "line": 579,
+      "line": 602,
       "structured": true,
       "logged": true,
       "visible": true
@@ -193,7 +193,7 @@
     {
       "code": "gemini_dictionary_entry_fallback_used",
       "file": "server/enrichWord.js",
-      "line": 631,
+      "line": 655,
       "structured": true,
       "logged": true,
       "visible": true
@@ -377,7 +377,15 @@
     {
       "code": "speech_error_payload_fallback",
       "file": "client/src/utils/aiSpeech.ts",
-      "line": 189,
+      "line": 195,
+      "structured": true,
+      "logged": true,
+      "visible": true
+    },
+    {
+      "code": "speech_preload_error_payload_fallback",
+      "file": "client/src/utils/aiSpeech.ts",
+      "line": 259,
       "structured": true,
       "logged": true,
       "visible": true
@@ -393,7 +401,7 @@
     {
       "code": "speech_silence_analysis_fallback",
       "file": "client/src/utils/aiSpeech.ts",
-      "line": 98,
+      "line": 99,
       "structured": true,
       "logged": true,
       "visible": true
@@ -402,6 +410,14 @@
       "code": "stage_sentence_generation_fallback",
       "file": "server/lib/srsUpdate.js",
       "line": 143,
+      "structured": true,
+      "logged": true,
+      "visible": true
+    },
+    {
+      "code": "student_word_forms_display_fallback",
+      "file": "client/src/pages/StudentDetail.tsx",
+      "line": 78,
       "structured": true,
       "logged": true,
       "visible": true
@@ -431,9 +447,17 @@
       "visible": true
     },
     {
+      "code": "tts_openai_fallback_used",
+      "file": "server/routes/voicePractice.js",
+      "line": 171,
+      "structured": true,
+      "logged": true,
+      "visible": true
+    },
+    {
       "code": "tts_provider_fallback",
       "file": "client/src/components/FallbackToast.tsx",
-      "line": 34,
+      "line": 35,
       "structured": true,
       "logged": true,
       "visible": true

@@ -1,9 +1,9 @@
 {
   "generatedAt": "deterministic-from-worktree",
   "totals": {
-    "files": 583,
-    "lines": 91023,
-    "declarations": 2458,
+    "files": 585,
+    "lines": 91171,
+    "declarations": 2460,
     "extractCandidates": 0,
     "reviewedOversizedFiles": 39,
     "zeroCallerCandidates": 5
@@ -242,6 +242,7 @@
         "server/test/apnsVoip.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -363,7 +364,8 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "ios/Polycast/UITests/ReaderPopupUITests.swift",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "Cohesive application support owner with no duplicate authoritative invariant.",
@@ -439,6 +441,7 @@
         "server/test/apnsVoip.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -463,6 +466,7 @@
         "server/test/auth.integration.test.js",
         "server/test/classBookService.test.js",
         "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/userLibraryBookService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -470,16 +474,17 @@
       "symbols": [
         {
           "name": "signup",
-          "callers": 30,
+          "callers": 31,
           "testReferences": [
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
         {
           "name": "login",
-          "callers": 48,
+          "callers": 49,
           "testReferences": [],
           "disposition": "retain"
         },
@@ -912,6 +917,7 @@
         "server/test/dictionaryPagination.integration.test.js",
         "server/test/dictionaryQueries.test.js",
         "server/test/dictionaryScheduleDiagnostic.test.js",
+        "server/test/enrichRequiredFields.test.js",
         "server/test/frequencyFamilyMigration.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -951,8 +957,10 @@
         },
         {
           "name": "enrichWord",
-          "callers": 28,
-          "testReferences": [],
+          "callers": 29,
+          "testReferences": [
+            "server/test/enrichRequiredFields.test.js"
+          ],
           "disposition": "retain"
         },
         {
@@ -4196,6 +4204,7 @@
         "server/lib/srsUpdate.test.js",
         "server/services/dictionaryMediaService.test.js",
         "server/test/dictionaryScheduleDiagnostic.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/userLibraryBookService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -4626,7 +4635,7 @@
     },
     {
       "file": "client/src/pages/Home.tsx",
-      "lines": 700,
+      "lines": 702,
       "responsibility": "web route UI",
       "sideEffects": [
         "network",
@@ -5612,7 +5621,8 @@
         "ios/Polycast/UITests/ReaderPopupUITests.swift",
         "server/lib/origins.test.js",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -5627,7 +5637,7 @@
         },
         {
           "name": "app",
-          "callers": 62,
+          "callers": 63,
           "testReferences": [
             "client/src/test/groupCallProvider.test.tsx",
             "extension/test/online-dictionary-only.test.mjs",
@@ -5635,7 +5645,8 @@
             "ios/Polycast/UITests/ReaderPopupUITests.swift",
             "server/lib/origins.test.js",
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -5643,7 +5654,7 @@
     },
     {
       "file": "client/src/test/homeReviewFirst.test.ts",
-      "lines": 20,
+      "lines": 21,
       "responsibility": "test",
       "sideEffects": [],
       "testCoverage": [],
@@ -8859,7 +8870,7 @@
     },
     {
       "file": "extension/shared/wordPopupCore.js",
-      "lines": 664,
+      "lines": 676,
       "responsibility": "extension runtime/UI",
       "sideEffects": [
         "network",
@@ -8876,7 +8887,8 @@
         "extension/test/popup-landscape-layout.test.mjs",
         "extension/test/popup-performance.test.mjs",
         "extension/test/popup-position-stability.test.mjs",
-        "extension/test/word-popup-localized-definition.test.mjs"
+        "extension/test/word-popup-localized-definition.test.mjs",
+        "server/test/enrichRequiredFields.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One isolated content-script lifecycle; shared popup/token/diagnostic infrastructure is already extracted.",
@@ -8929,11 +8941,18 @@
           "disposition": "retain"
         },
         {
+          "name": "currentAnchorRect",
+          "callers": 1,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
           "name": "position",
-          "callers": 150,
+          "callers": 151,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
-            "client/src/test/dictionaryImageLayout.test.ts"
+            "client/src/test/dictionaryImageLayout.test.ts",
+            "server/test/enrichRequiredFields.test.js"
           ],
           "disposition": "retain"
         },
@@ -9089,9 +9108,10 @@
     },
     {
       "file": "extension/test/popup-anchor-callout.test.mjs",
-      "lines": 84,
+      "lines": 116,
       "responsibility": "test",
       "sideEffects": [
+        "events",
         "UI"
       ],
       "testCoverage": [
@@ -9203,6 +9223,7 @@
         "server/test/auth.integration.test.js",
         "server/test/classBookService.test.js",
         "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js",
         "server/test/userLibraryBookService.test.js"
       ],
@@ -9226,6 +9247,7 @@
             "server/test/auth.integration.test.js",
             "server/test/classBookService.test.js",
             "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js",
             "server/test/ttsService.test.js",
             "server/test/userLibraryBookService.test.js"
           ],
@@ -9276,7 +9298,7 @@
         },
         {
           "name": "show",
-          "callers": 24,
+          "callers": 25,
           "testReferences": [
             "ios/Polycast/Tests/PolycastTests.swift"
           ],
@@ -9357,7 +9379,8 @@
       "testCoverage": [
         "client/src/test/groupCallProvider.test.tsx",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -9382,16 +9405,17 @@
         },
         {
           "name": "login",
-          "callers": 48,
+          "callers": 49,
           "testReferences": [],
           "disposition": "retain"
         },
         {
           "name": "signup",
-          "callers": 30,
+          "callers": 31,
           "testReferences": [
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -9511,23 +9535,25 @@
       "testCoverage": [
         "client/src/test/sessionExpiration.test.tsx",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
       "symbols": [
         {
           "name": "login",
-          "callers": 48,
+          "callers": 49,
           "testReferences": [],
           "disposition": "retain"
         },
         {
           "name": "signup",
-          "callers": 30,
+          "callers": 31,
           "testReferences": [
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -9574,6 +9600,7 @@
         "extension/test/popup-position-stability.test.mjs",
         "server/lib/gemini.test.js",
         "server/services/dictionaryMediaService.test.js",
+        "server/test/enrichRequiredFields.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/ttsService.test.js"
       ],
@@ -9660,8 +9687,10 @@
         },
         {
           "name": "enrichWord",
-          "callers": 28,
-          "testReferences": [],
+          "callers": 29,
+          "testReferences": [
+            "server/test/enrichRequiredFields.test.js"
+          ],
           "disposition": "retain"
         },
         {
@@ -10907,6 +10936,7 @@
         "client/src/test/groupCallProvider.test.tsx",
         "client/src/test/sessionExpiration.test.tsx",
         "client/src/test/studentDetailVocabulary.test.tsx",
+        "extension/test/popup-anchor-callout.test.mjs",
         "server/test/callSignaling.test.js",
         "server/test/groupCallSocket.test.js"
       ],
@@ -10925,7 +10955,8 @@
           "testReferences": [
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/sessionExpiration.test.tsx",
-            "client/src/test/studentDetailVocabulary.test.tsx"
+            "client/src/test/studentDetailVocabulary.test.tsx",
+            "extension/test/popup-anchor-callout.test.mjs"
           ],
           "disposition": "retain"
         },
@@ -11206,7 +11237,7 @@
         },
         {
           "name": "string",
-          "callers": 1955,
+          "callers": 1957,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "client/src/test/cbz.test.ts",
@@ -11835,6 +11866,7 @@
         "server/test/callSignaling.test.js",
         "server/test/dictionaryPagination.integration.test.js",
         "server/test/dictionaryScheduleDiagnostic.test.js",
+        "server/test/enrichRequiredFields.test.js",
         "server/test/groupCallSocket.test.js",
         "server/test/scheduleTriggerMigration.test.js",
         "server/test/userLibraryBookService.test.js",
@@ -11908,7 +11940,7 @@
         },
         {
           "name": "on",
-          "callers": 287,
+          "callers": 288,
           "testReferences": [
             "client/src/test/dictionaryEntryEditor.test.tsx",
             "client/src/test/groupCallLifecycle.test.tsx",
@@ -11919,10 +11951,12 @@
             "client/src/test/studentsWorkspace.test.ts",
             "client/src/test/ttsFallbackToast.test.tsx",
             "extension/test/activation.test.mjs",
+            "extension/test/popup-anchor-callout.test.mjs",
             "server/lib/srsAlgorithm.test.js",
             "server/lib/srsUpdate.test.js",
             "server/test/callSignaling.test.js",
             "server/test/dictionaryScheduleDiagnostic.test.js",
+            "server/test/enrichRequiredFields.test.js",
             "server/test/groupCallSocket.test.js",
             "server/test/scheduleTriggerMigration.test.js",
             "server/test/userLibraryBookService.test.js",
@@ -12262,7 +12296,8 @@
         "client/src/test/groupCallLifecycle.test.tsx",
         "client/src/test/groupCallProvider.test.tsx",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "Cohesive iOS core/runtime owner with no duplicate authoritative invariant.",
@@ -12413,7 +12448,8 @@
           "testReferences": [
             "client/src/test/cbz.test.ts",
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -12466,6 +12502,7 @@
         "extension/test/activation.test.mjs",
         "extension/test/background.test.mjs",
         "extension/test/fallback-toast.test.mjs",
+        "extension/test/popup-anchor-callout.test.mjs",
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/services/dictionaryWordService.test.js",
         "server/services/mediaWorkerService.test.js",
@@ -12538,6 +12575,7 @@
             "extension/test/activation.test.mjs",
             "extension/test/background.test.mjs",
             "extension/test/fallback-toast.test.mjs",
+            "extension/test/popup-anchor-callout.test.mjs",
             "server/services/dictionaryWordService.test.js"
           ],
           "disposition": "retain"
@@ -12585,6 +12623,7 @@
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -12649,6 +12688,7 @@
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
             "server/test/learningSessionService.test.js",
+            "server/test/trustProxy.test.js",
             "server/test/ttsService.test.js"
           ],
           "disposition": "retain"
@@ -12859,6 +12899,7 @@
         "extension/test/activation.test.mjs",
         "extension/test/background.test.mjs",
         "extension/test/fallback-toast.test.mjs",
+        "extension/test/popup-anchor-callout.test.mjs",
         "server/services/dictionaryWordService.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -12917,6 +12958,7 @@
             "extension/test/activation.test.mjs",
             "extension/test/background.test.mjs",
             "extension/test/fallback-toast.test.mjs",
+            "extension/test/popup-anchor-callout.test.mjs",
             "server/services/dictionaryWordService.test.js"
           ],
           "disposition": "retain"
@@ -14604,7 +14646,8 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
         "server/test/correlation.test.js",
-        "server/test/learningSessionService.test.js"
+        "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -14644,7 +14687,8 @@
           "callers": 63,
           "testReferences": [
             "server/lib/gemini.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -15031,7 +15075,8 @@
         "server/lib/httpErrors.test.js",
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
-        "server/test/correlation.test.js"
+        "server/test/correlation.test.js",
+        "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One stateful screen/component lifecycle; reusable domain, card, popup, and transport seams are extracted.",
@@ -15109,7 +15154,8 @@
           "testReferences": [
             "client/src/test/cbz.test.ts",
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         },
@@ -15209,7 +15255,7 @@
         },
         {
           "name": "trim",
-          "callers": 320,
+          "callers": 322,
           "testReferences": [
             "client/src/test/bottomToolbar.test.tsx",
             "server/lib/httpErrors.test.js"
@@ -15402,6 +15448,7 @@
           "name": "player",
           "callers": 150,
           "testReferences": [
+            "extension/test/popup-anchor-callout.test.mjs",
             "ios/Polycast/UITests/PolycastUITests.swift"
           ],
           "disposition": "retain"
@@ -17460,7 +17507,7 @@
     },
     {
       "file": "server/app.js",
-      "lines": 120,
+      "lines": 126,
       "responsibility": "application support",
       "sideEffects": [
         "logging"
@@ -17484,6 +17531,7 @@
         "extension/test/background.test.mjs",
         "extension/test/fallback-toast.test.mjs",
         "extension/test/online-dictionary-only.test.mjs",
+        "extension/test/popup-anchor-callout.test.mjs",
         "ios/Polycast/Tests/PolycastTests.swift",
         "ios/Polycast/UITests/PolycastUITests.swift",
         "ios/Polycast/UITests/ReaderPopupUITests.swift",
@@ -17496,6 +17544,7 @@
         "server/test/classBookService.test.js",
         "server/test/correlation.test.js",
         "server/test/learningSessionService.test.js",
+        "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js",
         "server/test/userLibraryBookService.test.js",
         "server/test/wordSemanticsSensePicker.test.js"
@@ -17508,7 +17557,8 @@
           "callers": 4,
           "testReferences": [
             "server/test/auth.integration.test.js",
-            "server/test/correlation.test.js"
+            "server/test/correlation.test.js",
+            "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
         }
@@ -17679,13 +17729,15 @@
     },
     {
       "file": "server/enrichWord.js",
-      "lines": 866,
+      "lines": 890,
       "responsibility": "application support",
       "sideEffects": [
         "database",
         "logging"
       ],
-      "testCoverage": [],
+      "testCoverage": [
+        "server/test/enrichRequiredFields.test.js"
+      ],
       "disposition": "reviewed-retain",
       "dispositionReason": "One server domain pipeline; transport, persistence/query, provider, and diagnostic seams are already separated and tested.",
       "symbols": [
@@ -17762,6 +17814,14 @@
           "disposition": "retain"
         },
         {
+          "name": "hasRequiredEnrichFields",
+          "callers": 1,
+          "testReferences": [
+            "server/test/enrichRequiredFields.test.js"
+          ],
+          "disposition": "retain"
+        },
+        {
           "name": "buildEnrichPrompt",
           "callers": 4,
           "testReferences": [],
@@ -17769,8 +17829,10 @@
         },
         {
           "name": "enrichWord",
-          "callers": 28,
-          "testReferences": [],
+          "callers": 29,
+          "testReferences": [
+            "server/test/enrichRequiredFields.test.js"
+          ],
           "disposition": "retain"
         },
         {
@@ -22186,7 +22248,7 @@
       "symbols": [
         {
           "name": "login",
-          "callers": 48,
+          "callers": 49,
           "testReferences": [],
           "disposition": "retain"
         },
@@ -25125,6 +25187,16 @@
       "symbols": []
     },
     {
+      "file": "server/test/enrichRequiredFields.test.js",
+      "lines": 35,
+      "responsibility": "test",
+      "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": []
+    },
+    {
       "file": "server/test/fallbackDiagnosticHeader.test.js",
       "lines": 20,
       "responsibility": "test",
@@ -25220,6 +25292,18 @@
       "lines": 14,
       "responsibility": "test",
       "sideEffects": [],
+      "testCoverage": [],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": []
+    },
+    {
+      "file": "server/test/trustProxy.test.js",
+      "lines": 36,
+      "responsibility": "test",
+      "sideEffects": [
+        "network"
+      ],
       "testCoverage": [],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
