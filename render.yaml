@@ -5,6 +5,7 @@ services:
     plan: starter
     buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci --omit=dev
     startCommand: cd server && node index.js
+    healthCheckPath: /api/health
     disk:
       name: polycast-class-books
       mountPath: /var/data

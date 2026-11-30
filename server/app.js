@@ -30,9 +30,14 @@ import videosRoutes from './routes/videos.js';
 import voicePracticeRoutes from './routes/voicePractice.js';
 import { fallbackDiagnosticsMiddleware } from './lib/fallbackDiagnostics.js';
 import { errorResponse } from './lib/httpErrors.js';
+import { createHealthRoutes, HEALTH_PATH } from './routes/health.js';
+import pool from './db.js';
 import { configuredOrigins } from './lib/origins.js';
 
-export function createApp({ clientDist = path.resolve('client/dist') } = {}) {
+export function createApp({
+  clientDist = path.resolve('client/dist'),
+  healthPing = () => pool.query('SELECT 1'),
+} = {}) {
   const app = express();
   // Requests reach this server through two proxies: Cloudflare, then Render's
   // load balancer. Cloudflare appends the caller's address to X-Forwarded-For
@@ -59,7 +64,9 @@ export function createApp({ clientDist = path.resolve('client/dist') } = {}) {
     autoLogging: {
       ignore: (req) => {
         const requestPath = req.url || '';
-        return requestPath.startsWith('/assets/') || requestPath.endsWith('.js') || requestPath.endsWith('.css');
+        // Render polls the health check every few seconds; failures are logged by the route.
+        return requestPath === HEALTH_PATH
+          || requestPath.startsWith('/assets/') || requestPath.endsWith('.js') || requestPath.endsWith('.css');
       },
     },
     serializers: {
@@ -79,6 +86,7 @@ export function createApp({ clientDist = path.resolve('client/dist') } = {}) {
   app.use(express.static(clientDist));
 
   for (const routes of [
+    createHealthRoutes({ ping: healthPing }),
     authRoutes,
     usersRoutes,
     friendsRoutes,

@@ -1,7 +1,7 @@
 {
   "generatedAt": "deterministic-from-runtime-registration",
   "summary": {
-    "apiRoutes": 153,
+    "apiRoutes": 154,
     "extensionMessages": 18,
     "socketRegistrations": 12
   },
@@ -289,6 +289,10 @@
     {
       "method": "GET",
       "path": "/api/group-call/:postId/participants"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health"
     },
     {
       "method": "GET",

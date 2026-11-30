@@ -1,9 +1,9 @@
 {
   "generatedAt": "deterministic-from-worktree",
   "totals": {
-    "files": 595,
-    "lines": 91891,
-    "declarations": 2478,
+    "files": 597,
+    "lines": 91958,
+    "declarations": 2481,
     "extractCandidates": 0,
     "reviewedOversizedFiles": 39,
     "zeroCallerCandidates": 5
@@ -105,7 +105,8 @@
       "sideEffects": [],
       "testCoverage": [
         "client/src/test/practiceLocalization.test.ts",
-        "server/test/dictionaryQueries.test.js"
+        "server/test/dictionaryQueries.test.js",
+        "server/test/health.test.js"
       ],
       "disposition": "intentionally standalone",
       "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
@@ -124,10 +125,11 @@
         },
         {
           "name": "check",
-          "callers": 38,
+          "callers": 41,
           "testReferences": [
             "client/src/test/practiceLocalization.test.ts",
-            "server/test/dictionaryQueries.test.js"
+            "server/test/dictionaryQueries.test.js",
+            "server/test/health.test.js"
           ],
           "disposition": "retain"
         },
@@ -245,6 +247,7 @@
         "server/test/apnsVoip.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
@@ -371,6 +374,7 @@
         "ios/Polycast/UITests/ReaderPopupUITests.swift",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -449,6 +453,7 @@
         "server/test/apnsVoip.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
       ],
@@ -870,7 +875,7 @@
         },
         {
           "name": "request",
-          "callers": 370,
+          "callers": 371,
           "testReferences": [
             "client/src/test/flashcardBackgroundPreload.test.ts",
             "client/src/test/onlineDictionaryOnly.test.ts",
@@ -5747,6 +5752,7 @@
         "server/lib/origins.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js"
       ],
       "disposition": "intentionally standalone",
@@ -5771,6 +5777,7 @@
             "server/lib/origins.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
@@ -7032,7 +7039,7 @@
       "symbols": [
         {
           "name": "correlationId",
-          "callers": 242,
+          "callers": 243,
           "testReferences": [
             "client/src/test/callSignalContract.test.ts",
             "client/src/test/groupCallLifecycle.test.tsx",
@@ -9696,7 +9703,7 @@
         },
         {
           "name": "request",
-          "callers": 370,
+          "callers": 371,
           "testReferences": [
             "client/src/test/flashcardBackgroundPreload.test.ts",
             "client/src/test/onlineDictionaryOnly.test.ts",
@@ -12078,6 +12085,7 @@
         "server/test/dictionaryScheduleDiagnostic.test.js",
         "server/test/enrichRequiredFields.test.js",
         "server/test/groupCallSocket.test.js",
+        "server/test/health.test.js",
         "server/test/scheduleTriggerMigration.test.js",
         "server/test/socketCleanupTracker.test.js",
         "server/test/userLibraryBookService.test.js",
@@ -12111,7 +12119,8 @@
             "client/src/test/groupCallLifecycle.test.tsx",
             "server/services/dictionaryStudyService.test.js",
             "server/test/dictionaryPagination.integration.test.js",
-            "server/test/dictionaryScheduleDiagnostic.test.js"
+            "server/test/dictionaryScheduleDiagnostic.test.js",
+            "server/test/health.test.js"
           ],
           "disposition": "retain"
         },
@@ -12514,6 +12523,7 @@
         "server/lib/shutdown.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -12667,6 +12677,7 @@
             "server/lib/shutdown.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
@@ -12846,6 +12857,7 @@
         "server/services/dictionaryWordService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js"
@@ -12913,6 +12925,7 @@
             "server/services/dictionaryWordService.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/learningSessionService.test.js",
             "server/test/trustProxy.test.js",
             "server/test/ttsService.test.js"
@@ -14886,6 +14899,7 @@
         "ios/Polycast/UITests/PolycastUITests.swift",
         "server/lib/gemini.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/socketCleanupTracker.test.js",
         "server/test/trustProxy.test.js"
@@ -14930,6 +14944,7 @@
           "testReferences": [
             "server/lib/gemini.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/socketCleanupTracker.test.js",
             "server/test/trustProxy.test.js"
           ],
@@ -15322,6 +15337,7 @@
         "server/services/dictionaryStudyService.test.js",
         "server/test/auth.integration.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/trustProxy.test.js"
       ],
       "disposition": "reviewed-retain",
@@ -15402,6 +15418,7 @@
             "server/lib/shutdown.test.js",
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
@@ -17764,9 +17781,10 @@
     },
     {
       "file": "server/app.js",
-      "lines": 129,
+      "lines": 137,
       "responsibility": "application support",
       "sideEffects": [
+        "database",
         "logging"
       ],
       "testCoverage": [
@@ -17801,6 +17819,7 @@
         "server/test/auth.integration.test.js",
         "server/test/classBookService.test.js",
         "server/test/correlation.test.js",
+        "server/test/health.test.js",
         "server/test/learningSessionService.test.js",
         "server/test/trustProxy.test.js",
         "server/test/ttsService.test.js",
@@ -17816,6 +17835,7 @@
           "testReferences": [
             "server/test/auth.integration.test.js",
             "server/test/correlation.test.js",
+            "server/test/health.test.js",
             "server/test/trustProxy.test.js"
           ],
           "disposition": "retain"
@@ -22304,6 +22324,33 @@
       "symbols": []
     },
     {
+      "file": "server/routes/health.js",
+      "lines": 29,
+      "responsibility": "HTTP transport",
+      "sideEffects": [
+        "logging"
+      ],
+      "testCoverage": [
+        "server/test/health.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "createHealthRoutes",
+          "callers": 3,
+          "testReferences": [],
+          "disposition": "retain"
+        },
+        {
+          "name": "HEALTH_PATH",
+          "callers": 3,
+          "testReferences": [],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
       "file": "server/routes/home.js",
       "lines": 71,
       "responsibility": "HTTP transport",
@@ -25383,7 +25430,7 @@
         },
         {
           "name": "request",
-          "callers": 370,
+          "callers": 371,
           "testReferences": [
             "client/src/test/flashcardBackgroundPreload.test.ts",
             "client/src/test/onlineDictionaryOnly.test.ts",
@@ -25632,6 +25679,29 @@
           "callers": 0,
           "testReferences": [
             "server/test/groupCallSocket.test.js"
+          ],
+          "disposition": "retain"
+        }
+      ]
+    },
+    {
+      "file": "server/test/health.test.js",
+      "lines": 30,
+      "responsibility": "test",
+      "sideEffects": [
+        "network"
+      ],
+      "testCoverage": [
+        "server/test/health.test.js"
+      ],
+      "disposition": "intentionally standalone",
+      "dispositionReason": "One bounded responsibility below the mixed-ownership size threshold.",
+      "symbols": [
+        {
+          "name": "getHealth",
+          "callers": 0,
+          "testReferences": [
+            "server/test/health.test.js"
           ],
           "disposition": "retain"
         }
