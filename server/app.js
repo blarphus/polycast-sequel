@@ -34,6 +34,12 @@ import { configuredOrigins } from './lib/origins.js';
 
 export function createApp({ clientDist = path.resolve('client/dist') } = {}) {
   const app = express();
+  // Render's proxy is the single hop in front of this server and appends the
+  // caller's address to X-Forwarded-For. Trusting exactly that one hop makes
+  // req.ip the real client, so rate limits (login, signup, media) are per
+  // client instead of shared by everyone behind Render's proxy, and a client
+  // cannot pick its own address by sending a forged X-Forwarded-For.
+  app.set('trust proxy', 1);
   const allowedOrigins = configuredOrigins();
 
   app.use(cors({
