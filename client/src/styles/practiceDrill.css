@@ -256,7 +256,7 @@
 }
 
 .drill-picker-back:hover {
-  background: var(--bg-hover);
+  background: var(--bg-surface-hover);
   color: var(--text-primary);
 }
 
@@ -438,7 +438,7 @@
 }
 
 .drill-leaderboard-close:hover {
-  background: var(--bg-hover);
+  background: var(--bg-surface-hover);
 }
 
 .drill-leaderboard-empty {

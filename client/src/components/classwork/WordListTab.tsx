@@ -10,6 +10,7 @@ import { renderTildeHighlight } from '../../utils/tildeMarkup';
 import { LANGUAGES } from './languages';
 import { CloseIcon } from '../icons';
 import { toErrorMessage } from '../../utils/errors';
+import '../../styles/classworkPosts.css';
 
 export default function WordListTab({
   defaultTargetLang,

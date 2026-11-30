@@ -8,6 +8,7 @@ const runtimeLog = createScopedRuntimeLogger('web.components.imagepicker');
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { searchImages } from '../api';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import CloseButton from './CloseButton';
 
 interface Props {
   initialQuery: string;
@@ -136,7 +137,7 @@ export default function ImagePicker({ initialQuery, onSelect, onClose }: Props) 
       >
         <div className="lookup-header">
           <span className="lookup-title">Change image</span>
-          <button className="word-popup-close" onClick={onClose}>&times;</button>
+          <CloseButton onClick={onClose} />
         </div>
 
         <div className="imgpicker-tabs">

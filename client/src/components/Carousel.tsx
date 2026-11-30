@@ -3,6 +3,7 @@
 // ---------------------------------------------------------------------------
 
 import React, { useRef, ReactNode } from 'react';
+import '../styles/homeCarousel.css';
 
 interface CarouselProps<T> {
   title: string;

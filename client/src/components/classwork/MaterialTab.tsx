@@ -8,6 +8,7 @@ import { useState } from 'react';
 import type { StreamAttachment } from '../../api';
 import AttachmentEditor from '../AttachmentEditor';
 import { toErrorMessage } from '../../utils/errors';
+import '../../styles/classworkPosts.css';
 
 export default function MaterialTab({
   onSubmit,

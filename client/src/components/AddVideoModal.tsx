@@ -6,6 +6,7 @@ import { addVideo } from '../api';
 import { LANGUAGES } from './classwork/CreatePostModal';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { toErrorMessage } from '../utils/errors';
+import CloseButton from './CloseButton';
 
 interface Props {
   onClose: () => void;
@@ -50,7 +51,7 @@ export default function AddVideoModal({ onClose, onAdded }: Props) {
       <div className="lookup-modal">
         <div className="lookup-header">
           <span className="lookup-title">Add video</span>
-          <button className="modal-close-btn" onClick={onClose} aria-label="Close">&times;</button>
+          <CloseButton onClick={onClose} />
         </div>
 
         <form className="add-video-form" onSubmit={handleSubmit}>

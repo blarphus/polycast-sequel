@@ -8,6 +8,7 @@ import { useState } from 'react';
 import type { LessonItem } from '../../api';
 import AttachmentEditor from '../AttachmentEditor';
 import { toErrorMessage } from '../../utils/errors';
+import '../../styles/classworkPosts.css';
 
 export function LessonItemEditor({
   item,

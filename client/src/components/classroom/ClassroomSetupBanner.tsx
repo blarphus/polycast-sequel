@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import * as api from '../../api';
 import type { Classroom } from '../../api';
 import { LANGUAGES } from '../classwork/languages';
+import '../../styles/classrooms.css';
 
 interface Props {
   classroom: Classroom;

@@ -9,6 +9,7 @@ import {
 import { BookOpenIcon, CloseIcon, PlusIcon, TrashIcon } from '../icons';
 import { parseEpub } from '../../utils/epub';
 import { createScopedRuntimeLogger } from '../../utils/scopedRuntimeLogger';
+import '../../styles/classrooms.css';
 
 const runtimeLog = createScopedRuntimeLogger('web.classroom.class-books-modal');
 

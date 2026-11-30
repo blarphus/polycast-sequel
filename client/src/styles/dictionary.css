@@ -594,7 +594,7 @@
   min-width: 1.35rem;
   padding: 0.08rem 0.38rem;
   border-radius: 999px;
-  background: var(--bg-hover);
+  background: var(--bg-surface-hover);
   color: var(--text-muted);
   font-size: 0.7rem;
   font-weight: 700;
@@ -1285,7 +1285,7 @@
   height: 7px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--bg-hover);
+  background: var(--bg-surface-hover);
 }
 
 .dict-mastery-track > span {

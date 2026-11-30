@@ -12,6 +12,7 @@ import LessonTab from './LessonTab';
 import ClassSessionTab from './ClassSessionTab';
 import { DocumentIcon, BookIcon, TypeIcon, CalendarIcon, CloseIcon } from '../icons';
 import { useClickOutside } from '../../hooks/useClickOutside';
+import '../../styles/classworkTopics.css';
 
 export { LANGUAGES } from './languages';
 

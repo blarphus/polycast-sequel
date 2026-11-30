@@ -11,6 +11,7 @@ import type { WiktSense } from '../api';
 import type { SaveWordData } from '../api';
 import { useDictionaryToast } from '../hooks/useDictionaryToast';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import CloseButton from './CloseButton';
 
 interface Props {
   targetLang: string;
@@ -127,7 +128,7 @@ export default function WordLookupModal({ targetLang, nativeLang, isDefinitionSa
       <div className="lookup-modal">
         <div className="lookup-header">
           <span className="lookup-title">Look up a word</span>
-          <button className="word-popup-close" onClick={onClose}>&times;</button>
+          <CloseButton onClick={onClose} />
         </div>
 
         <div className="lookup-search-row">

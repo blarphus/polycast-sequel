@@ -586,6 +586,8 @@
   color: var(--accent);
 }
 
+/* TODO(audit): unused since close controls moved to components/CloseButton.tsx
+   (styles/close-button.css). Remove in a future cleanup.
 .word-popup-close {
   background: none;
   border: none;
@@ -599,6 +601,7 @@
 .word-popup-close:hover {
   color: var(--text-primary);
 }
+*/
 
 .word-popup-body {
   min-height: 36px;

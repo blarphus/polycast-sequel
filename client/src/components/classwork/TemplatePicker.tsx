@@ -5,6 +5,8 @@ import * as api from '../../api';
 import type { TemplateSummary, StreamPostWord } from '../../api';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { toErrorMessage } from '../../utils/errors';
+import CloseButton from '../CloseButton';
+import '../../styles/classworkTemplates.css';
 
 const THUMBS_PER_PAGE = 4;
 
@@ -75,7 +77,7 @@ export default function TemplatePicker({ onSelect, onClose }: Props) {
       <div className="lookup-modal template-picker-modal">
         <div className="lookup-header">
           <span className="lookup-title">Browse Templates</span>
-          <button className="word-popup-close" onClick={onClose}>&times;</button>
+          <CloseButton onClick={onClose} />
         </div>
 
         {loading && (

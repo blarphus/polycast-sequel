@@ -8,6 +8,7 @@ import { CheckCircleIcon, CloseIcon, MicIcon, MicOffIcon, SpeakerIcon, TargetIco
 import { playAiSpeech } from '../utils/aiSpeech';
 import TokenizedText, { type WordHint } from '../components/TokenizedText';
 import WordPopup from '../components/WordPopup';
+import '../styles/practice.css';
 
 function renderAnnotatedAnswer(text: string) {
   const parts = text.split(/(~~.*?~~)/g).filter(Boolean);

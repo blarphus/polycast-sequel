@@ -1,4 +1,5 @@
 import type { Classroom } from '../../api';
+import '../../styles/classrooms.css';
 
 interface Props {
   classrooms: Classroom[];
